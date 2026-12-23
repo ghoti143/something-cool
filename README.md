@@ -2,10 +2,12 @@
 
 Real-time graphics demos that run in the browser. Plain JavaScript: no libraries, no build step.
 
-| | | |
-| --- | --- | --- |
-| [![Last light](demos/last-light/docs/hero.jpg)](demos/last-light/) | [![Strange attractors](demos/attractors/docs/hero.jpg)](demos/attractors/) | [![Chladni plate](demos/chladni/docs/hero.jpg)](demos/chladni/) |
-| **[Last light](demos/last-light/)**: a black hole you can orbit and fall into, computed from general relativity. | **[Strange attractors](demos/attractors/)**: seven chaotic systems drawn by millions of GPU particles, morphing one into the next. | **[Chladni plate](demos/chladni/)**: an instrument you can see. Sand on a vibrating plate draws the figure of every note. |
+| | |
+| --- | --- |
+| [![Last light](demos/last-light/docs/hero.jpg)](demos/last-light/) | **[Last light](demos/last-light/)**: A black hole you can orbit and fall into, computed from general relativity. |
+| [![Strange attractors](demos/attractors/docs/hero.jpg)](demos/attractors/) | **[Strange attractors](demos/attractors/)**: Seven chaotic systems drawn by millions of particles, morphing one into the next. |
+| [![Chladni plate](demos/chladni/docs/hero.jpg)](demos/chladni/) | **[Chladni plate](demos/chladni/)**: An instrument you can see: sand on a vibrating plate draws the figure of every note. |
+| [![Between windows](demos/between-windows/docs/hero.jpg)](demos/between-windows/) | **[Between windows](demos/between-windows/)**: One particle scene shared by every window you open. Drag them apart and it stretches between them. |
 
 ## Run
 
@@ -30,4 +32,4 @@ Demos share nothing with each other, so any one folder can be copied out, hosted
 ## Adding a demo
 
 1. Create `demos/<name>/` with the files above.
-2. Add a card for it to `index.html` and a cell to the table in this file.
+2. Add a card for it to `index.html` and a row to the table in this file.

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Between windows</title>
+<meta name="claude:search" content="An interactive particle scene that spans several browser windows at once. Each window holds a glowing orb, and streams of particles flow between the orbs across your desktop, lining up as you drag the windows around; in a single window a stream follows your pointer. Coloured particle spheres on near-black, a multi-window art experiment.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="One particle scene shared by every window you open: drag the windows apart and it stretches between them.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305060a'/%3E%3Ccircle cx='9' cy='16' r='5' fill='%23ff6a8a'/%3E%3Ccircle cx='23' cy='16' r='5' fill='%2355ccff'/%3E%3Cpath d='M14 16h4' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #05060a; color: #f3f4f8; font: 300 16px/1.45 'Outfit', system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+header, footer { position: fixed; left: 0; right: 0; padding-inline: clamp(16px, 4vw, 40px); pointer-events: none; text-shadow: 0 0 12px #05060a, 0 0 3px #05060a; transition: opacity .5s; }
+header { top: clamp(16px, 4vw, 32px); }
+h1 { margin: 0; font-weight: 300; font-size: clamp(32px, 6vw, 48px); line-height: 1.05; letter-spacing: -.02em; }
+p { margin: 8px 0 0; color: #b4b9c8; max-width: 38ch; }
+footer { bottom: clamp(16px, 4vw, 32px); display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: end; justify-content: space-between; }
+dl { margin: 0; }
+dt { font-size: 13px; color: #b4b9c8; }
+dd { margin: 0; font-size: 28px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+button { pointer-events: auto; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #f3f4f8; color: #05060a; font: inherit; font-weight: 500; cursor: pointer; }
+button:hover { background: #fff; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.bare header, .bare footer { opacity: 0; }
+.bare button { visibility: hidden; }
+@media (max-height: 380px) { p { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="A glowing sphere of particles, with streams of particles reaching toward the other windows"></canvas>
+<header>
+  <h1>Between windows</h1>
+  <p id="hint" role="status">This scene is bigger than its window. Open a second one and pull them apart.</p>
+</header>
+<footer>
+  <dl><dt>Windows in the scene</dt><dd id="count">1</dd></dl>
+  <button id="open">Open another window</button>
+</footer>
+<script src="src/world.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
