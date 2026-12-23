@@ -1,11 +1,11 @@
 # Something cool
 
-Real-time graphics demos that run in the browser. Plain JavaScript and WebGL 2: no libraries, no build step.
+Real-time graphics demos that run in the browser. Plain JavaScript: no libraries, no build step.
 
-| | |
-| --- | --- |
-| [![Last light](demos/last-light/docs/hero.jpg)](demos/last-light/) | [![Strange attractors](demos/attractors/docs/hero.jpg)](demos/attractors/) |
-| **[Last light](demos/last-light/)**: a black hole you can orbit and fall into, computed from general relativity. | **[Strange attractors](demos/attractors/)**: seven chaotic systems drawn by millions of GPU particles, morphing one into the next. |
+| | | |
+| --- | --- | --- |
+| [![Last light](demos/last-light/docs/hero.jpg)](demos/last-light/) | [![Strange attractors](demos/attractors/docs/hero.jpg)](demos/attractors/) | [![Chladni plate](demos/chladni/docs/hero.jpg)](demos/chladni/) |
+| **[Last light](demos/last-light/)**: a black hole you can orbit and fall into, computed from general relativity. | **[Strange attractors](demos/attractors/)**: seven chaotic systems drawn by millions of GPU particles, morphing one into the next. | **[Chladni plate](demos/chladni/)**: an instrument you can see. Sand on a vibrating plate draws the figure of every note. |
 
 ## Run
 
