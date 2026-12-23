@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strange attractors</title>
+<meta name="claude:search" content="An interactive 3D visualisation of seven strange attractors (Lorenz, Thomas, Aizawa, Halvorsen, Dadras, Chen–Lee, Rössler) drawn with up to four million glowing particles simulated on the GPU. Pick a system or let the tour morph one into the next; drag to turn and scroll to zoom. Luminous coloured threads on black, a chaos theory particle art piece.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seven chaotic systems drawn with millions of GPU particles, morphing into one another.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M16 16c-9-12-13 6-6 6s9-12 12-12 3 18-6 6' fill='none' stroke='%2355ccff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500&family=JetBrains+Mono:wght@400&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { color-scheme: dark; --ink: #f2f4f8; --soft: #aab0bd; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #000; color: var(--ink); font: 300 15px/1.4 'Space Grotesk', system-ui, sans-serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+header, footer { position: fixed; left: 0; right: 0; padding-inline: clamp(16px, 3vw, 44px); pointer-events: none; transition: opacity .8s; text-shadow: 0 0 12px #000, 0 0 3px #000; }
+header { top: clamp(16px, 3vw, 36px); }
+h1 { margin: 0; font-weight: 300; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -.03em; }
+header p { margin: 8px 0 0; color: var(--soft); max-width: 36ch; }
+footer { bottom: 0; padding-block: 80px clamp(14px, 2.4vw, 28px); background: linear-gradient(#0000, #000000c8 55%); display: grid; gap: 14px; }
+h2 { margin: 0; font-weight: 500; font-size: 22px; }
+pre { margin: 4px 0 0; font: 13px/1.55 'JetBrains Mono', ui-monospace, monospace; color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; min-height: 4.65em; }
+.row { display: flex; gap: 12px 28px; align-items: end; justify-content: space-between; flex-wrap: wrap; }
+dl { margin: 0; display: flex; gap: 24px; }
+dt { font-size: 13px; color: var(--soft); }
+dd { margin: 0; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 6.2em; }
+nav { display: flex; gap: 8px; pointer-events: auto; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 4px; }
+#systems { display: contents; }
+button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid #ffffff38; border-radius: 22px; background: #08090ca6; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; transition: background .2s, border-color .2s; }
+button:hover { border-color: #ffffff90; }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #0a0c10; }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.gap { flex: 1 0 8px; }
+.asleep header, .asleep footer, .bare header, .bare footer { opacity: 0; }
+.asleep #view { cursor: none; }
+.bare nav { visibility: hidden; }
+#sorry { display: none; position: fixed; inset: 0; margin: auto; width: min(34ch, 90%); height: max-content; }
+.unsupported #sorry { display: block; }
+.unsupported footer, .unsupported header p { display: none; }
+@media (max-height: 520px) { header p, pre { display: none; } }
+@media (hover: none) { #full { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="Millions of glowing particles tracing the shape of a chaotic system"></canvas>
+<header>
+  <h1>Strange attractors</h1>
+  <p>Seven chaotic systems, each drawn by millions of particles following three short equations. Drag to turn, scroll or pinch to zoom.</p>
+</header>
+<p id="sorry">This needs WebGL 2 with float render targets, which this browser or device doesn't offer. A recent Chrome, Edge, Firefox or Safari should work.</p>
+<footer>
+  <div class="row">
+    <div>
+      <h2 id="name" aria-live="polite"></h2>
+      <pre id="eq"></pre>
+    </div>
+    <dl>
+      <div><dt>Particles</dt><dd id="count">–</dd></div>
+      <div><dt>Rendering</dt><dd id="speed">–</dd></div>
+    </dl>
+  </div>
+  <nav aria-label="Systems">
+    <span id="systems"></span>
+    <span class="gap"></span>
+    <button id="tour" aria-pressed="false" title="Morph from one system to the next (Space)">Tour</button>
+    <button id="full" title="F">Full screen</button>
+  </nav>
+</footer>
+<script src="src/systems.js"></script>
+<script src="src/shaders.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

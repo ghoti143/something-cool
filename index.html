@@ -2,79 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Last light</title>
-<meta name="claude:search" content="An interactive black hole simulation in real-time 3D. Drag to orbit, scroll to approach, or press Fall in to drop through the event horizon. Full-screen glowing accretion disk, bent starlight and an optional ambient drone, similar in look to the black hole in Interstellar.">
+<title>Something cool</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A physically accurate black hole you can fly around and fall into, running in your browser.">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='3' fill='%23ffd9a8'/%3E%3Ccircle cx='16' cy='16' r='7' stroke='%23ffd9a8' stroke-width='2'/%3E%3Cpath d='M2 16.6h28' stroke='%23fff3e0' stroke-width='1.4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
+<meta name="description" content="A small gallery of real-time graphics demos that run in the browser with no dependencies.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500&display=swap">
 <style>
-:root { color-scheme: dark; --ink: #f6efe6; --soft: #c5bbb0; }
+:root { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
-html, body { height: 100%; }
-body { margin: 0; overflow: hidden; background: #000; color: var(--ink); font: 400 15px/1.4 'Hanken Grotesk', system-ui, sans-serif; }
-#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
-#view:active { cursor: grabbing; }
-
-header, footer, #line { position: fixed; left: 0; right: 0; padding-inline: clamp(16px, 3vw, 44px); pointer-events: none; transition: opacity .8s; text-shadow: 0 0 14px #000, 0 0 3px #000; }
-header { top: clamp(16px, 3vw, 36px); }
-h1 { margin: 0; font-weight: 300; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; letter-spacing: -.025em; }
-header p { margin: 8px 0 0; color: var(--soft); max-width: 34ch; }
-footer { bottom: 0; padding-block: 90px clamp(16px, 3vw, 32px); background: linear-gradient(#0000, #000000d0 60%); display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: end; justify-content: space-between; }
-dl { margin: 0; display: flex; flex-wrap: wrap; gap: 10px 30px; }
-dt { font-size: 13px; color: var(--soft); }
-dd { margin: 0; font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; min-width: 6.6em; white-space: nowrap; }
-nav { display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
-button { min-height: 44px; padding: 0 18px; border: 1px solid #ffffff38; border-radius: 22px; background: #0b0908a6; color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; transition: background .2s, border-color .2s; }
-button:hover { border-color: #ffffff90; }
-button[aria-pressed=true] { background: #f6efe633; border-color: #ffffff70; }
-button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-#fall { background: var(--ink); border-color: var(--ink); color: #14100c; min-width: 6.6em; }
-#fall:hover { background: #fff; }
-#line { top: 66%; margin: 0; text-align: center; font-size: clamp(19px, 2.4vw, 28px); font-weight: 300; text-wrap: balance; opacity: 0; }
-#line.on { opacity: 1; }
-.falling header { opacity: 0; }
-.asleep header, .asleep footer, .bare header, .bare footer, .bare #line { opacity: 0; }
-.asleep #view { cursor: none; }
-.bare nav { visibility: hidden; }
-#sorry { display: none; position: fixed; inset: 0; margin: auto; width: min(34ch, 90%); height: max-content; }
-.unsupported #sorry { display: block; }
-.unsupported footer, .unsupported header p { display: none; }
-@media (max-width: 720px) {
-  dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
-  .wide { display: none; }
-}
-@media (max-height: 480px) { header p, dl { display: none; } }
-@media (hover: none) { #full { display: none; } }
+body { margin: 0; background: #000; color: #f2f4f8; font: 300 17px/1.5 'Space Grotesk', system-ui, sans-serif; }
+header, main { max-width: 1240px; margin: auto; padding-inline: max(5vw, 16px); }
+header { padding-block: clamp(32px, 7vw, 88px) clamp(20px, 3vw, 36px); }
+h1 { margin: 0; font-weight: 300; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; letter-spacing: -.03em; }
+header p { margin: 10px 0 0; color: #aab0bd; max-width: 52ch; }
+main { display: grid; gap: clamp(16px, 2.5vw, 28px); padding-bottom: 64px; }
+a { position: relative; display: block; overflow: hidden; border-radius: 14px; color: inherit; text-decoration: none; background: #0a0b0e; }
+img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s; }
+a:hover img { transform: scale(1.025); }
+a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+div { position: absolute; inset: auto 0 0; padding: 72px clamp(16px, 3vw, 36px) clamp(16px, 2.4vw, 30px); background: linear-gradient(#0000, #000000d8 70%); }
+h2 { margin: 0; font-weight: 500; font-size: clamp(22px, 3vw, 32px); }
+div p { margin: 4px 0 0; color: #c9ced8; max-width: 56ch; }
+@media (max-width: 600px) { img { aspect-ratio: 4 / 3; } }
+@media (prefers-reduced-motion: reduce) { img { transition: none; } }
 </style>
 </head>
 <body>
-<canvas id="view" role="img" aria-label="A black hole with a glowing disk of gas, bending the light of the stars behind it"></canvas>
 <header>
-  <h1>Last light</h1>
-  <p>A black hole, computed live. Drag to orbit, scroll or pinch to approach.</p>
+  <h1>Something cool</h1>
+  <p>Real-time graphics that run in your browser. Each one is plain JavaScript and WebGL, with nothing to install.</p>
 </header>
-<p id="line" role="status"></p>
-<p id="sorry">This needs WebGL 2 with float render targets, which this browser or device doesn't offer. A recent Chrome, Edge, Firefox or Safari should work.</p>
-<footer>
-  <dl>
-    <div><dt>Distance to centre</dt><dd id="distance">–</dd></div>
-    <div><dt id="timeLabel">Your clock runs at</dt><dd id="time">–</dd></div>
-    <div><dt>Escape speed here</dt><dd id="escape">–</dd></div>
-    <div class="wide"><dt>Light rays solved</dt><dd id="rays">–</dd></div>
-    <div><dt>Rendering</dt><dd id="speed">–</dd></div>
-  </dl>
-  <nav aria-label="Controls">
-    <button id="fall" title="Space">Fall in</button>
-    <button id="beam" aria-pressed="true" title="Doppler beaming: gas moving toward you looks brighter and bluer (B)">Beaming</button>
-    <button id="sound" aria-pressed="false" title="M">Sound</button>
-    <button id="full" title="F">Full screen</button>
-  </nav>
-</footer>
-<script src="src/physics.js"></script>
-<script src="src/shaders.js"></script>
-<script src="src/audio.js"></script>
-<script src="src/main.js"></script>
+<main>
+  <!-- One card per folder in demos/. See README.md, "Adding a demo". -->
+  <a href="demos/last-light/index.html">
+    <img src="demos/last-light/docs/hero.jpg" alt="A black hole with a glowing disk of gas bent into a halo">
+    <div><h2>Last light</h2><p>A black hole you can orbit and fall into, computed from general relativity.</p></div>
+  </a>
+  <a href="demos/attractors/index.html">
+    <img src="demos/attractors/docs/hero.jpg" alt="A glowing pink three-lobed ribbon of particles">
+    <div><h2>Strange attractors</h2><p>Seven chaotic systems drawn by millions of particles, morphing one into the next.</p></div>
+  </a>
+</main>
 </body>
 </html>
