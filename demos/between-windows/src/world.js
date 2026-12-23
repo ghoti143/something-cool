@@ -22,8 +22,8 @@
     const x = Math.cos(a) * ring, z = Math.sin(a) * ring;
     const r = orb.r * (1 + 0.05 * Math.sin(t * 1.3 + i * 0.37));
     out.x = orb.x + x * r;
-    out.y = orb.y + (h * 0.88 - z * 0.48) * r;                // tilted toward the viewer
-    out.z = h * 0.48 + z * 0.88;
+    out.y = orb.y + (h * 0.877 - z * 0.48) * r;                // tilted toward the viewer
+    out.z = h * 0.48 + z * 0.877;
     return out;
   }
 
