@@ -1,0 +1,1 @@
+{ "name": "last-light", "version": "1.0.0", "private": true, "license": "MIT", "type": "commonjs", "scripts": { "start": "npx --yes http-server -c-1 .", "test": "node --test test/*.test.mjs" } }
