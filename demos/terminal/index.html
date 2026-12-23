@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terminal ray marcher</title>
+<meta name="claude:search" content="Real-time 3D graphics drawn entirely as text: a ray marcher written in plain JavaScript that outputs a grid of coloured characters, shown in a terminal window and runnable in a real terminal with node. Switch between a twisting knot, metaballs, a gyroid and a tunnel flight, choose half-block or ASCII characters, and drag to turn the view. Chunky, glossy, brightly coloured shapes in a dark terminal on a warm paper background.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 3D ray marcher whose only output is coloured text. Runs in a real terminal and in the browser from the same file.">
+<meta name="theme-color" content="#d9d2c3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316171b'/%3E%3Cpath d='M8 10l7 6-7 6' fill='none' stroke='%23ff7a2f' stroke-width='3'/%3E%3Crect x='17' y='20' width='8' height='3' fill='%23f3efe6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { --paper: #d9d2c3; --ink: #1b1a17; --soft: #5d584d; --line: #1b1a1740; --hot: #d9480f; --screen: #0b0c0e;
+        --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--paper); color: var(--ink); font: 400 15px/1.45 'IBM Plex Sans', system-ui, sans-serif;
+       display: flex; flex-direction: column; gap: clamp(10px, 1.6vh, 18px); padding: clamp(12px, 2.4vw, 28px); }
+header { display: flex; gap: 8px 32px; align-items: end; justify-content: space-between; flex-wrap: wrap; }
+h1 { margin: 0; font: 600 clamp(26px, 3.6vw, 40px)/1 var(--mono); letter-spacing: -.04em; }
+h1 i { display: inline-block; width: .55em; height: .95em; margin-left: .12em; background: var(--hot); vertical-align: -.1em; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+header p { margin: 8px 0 0; color: var(--soft); max-width: 62ch; }
+dl { margin: 0; display: flex; gap: 22px; }
+dt { font-size: 13px; color: var(--soft); white-space: nowrap; }
+dd { margin: 0; font: 500 17px/1.3 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 4.6em; }
+
+/* the drawn terminal window */
+.term { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--screen); border-radius: 10px; overflow: hidden;
+        box-shadow: 0 1px 0 #ffffff14 inset, 0 0 0 1px #000, 0 18px 40px -12px #3a2f1c99, 0 4px 10px #3a2f1c40; }
+.bar { flex: none; height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 12px; background: #24252a; color: #a9a59b; font: 13px var(--mono); white-space: nowrap; }
+.bar b { width: 11px; height: 11px; border-radius: 50%; background: #4a4b52; flex: none; }
+.bar b:first-child { background: var(--hot); }
+.bar span { flex: 1; text-align: center; overflow: hidden; text-overflow: ellipsis; padding-right: 47px; }
+.screen { flex: 1; min-height: 0; position: relative; }
+#view { position: absolute; inset: 0; margin: auto; display: block; image-rendering: pixelated; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+#view:focus-visible { outline: 2px solid #ff7a2f; outline-offset: -2px; }
+.status { flex: none; height: 28px; display: flex; align-items: center; gap: 16px; padding: 0 12px; background: #16171b; color: #8f8b82; font: 12px var(--mono); white-space: nowrap; }
+.status span { overflow: hidden; text-overflow: ellipsis; }
+.status #probe { flex: 1; }
+.status i { display: inline-block; width: 9px; height: 9px; margin-right: 1px; border: 1px solid #ffffff30; vertical-align: -1px; }
+
+nav { display: flex; gap: 8px; align-items: center; overflow-x: auto; scrollbar-width: none; margin: -4px; padding: 4px; flex: none; }
+#scenes { display: contents; }
+button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: 6px; background: #ffffff38; color: var(--ink); font: 500 14px var(--mono); cursor: pointer; transition: background .15s, border-color .15s; }
+button:hover { border-color: var(--ink); }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #f3efe6; }
+button:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.gap { flex: 1 0 12px; }
+.pair { display: flex; flex: none; }
+.pair button:first-child { border-radius: 6px 0 0 6px; }
+.pair button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+
+.bare { padding: 0; background: var(--screen); }
+.bare header, .bare nav, .bare .bar, .bare .status { display: none; }
+.bare .term { border-radius: 0; box-shadow: none; }
+@media (max-width: 720px) { header p { font-size: 14px; } dl { gap: 18px; } dd { font-size: 15px; min-width: 4.2em; }
+  nav { flex-wrap: wrap; overflow: visible; } .gap { flex-basis: 100%; height: 0; } button { padding: 0 13px; } }
+@media (max-height: 560px) { header p { display: none; } .status { display: none; } }
+@media (prefers-reduced-motion: reduce) { h1 i { animation: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Terminal<i></i></h1>
+    <p>3D graphics made of nothing but text. A ray marcher in plain JavaScript fills a grid of coloured characters, here and in a real terminal. Drag to turn the view.</p>
+  </div>
+  <dl>
+    <div><dt>Grid</dt><dd id="grid">–</dd></div>
+    <div><dt>Characters a second</dt><dd id="cps">–</dd></div>
+    <div><dt>Frame rate</dt><dd id="fps">–</dd></div>
+  </dl>
+</header>
+<div class="term">
+  <div class="bar"><b></b><b></b><b></b><span id="title">node run.js</span></div>
+  <div class="screen"><canvas id="view" tabindex="0" role="img" aria-label="A 3D shape drawn with coloured text characters"></canvas></div>
+  <div class="status"><span id="probe"></span><span id="threads"></span></div>
+</div>
+<nav aria-label="Scene and character set">
+  <span id="scenes"></span>
+  <span class="gap"></span>
+  <span class="pair" role="group" aria-label="Characters">
+    <button id="half" aria-pressed="true" title="Two pixels per character: an upper-half block with its own foreground and background colour (M)">Half blocks</button>
+    <button id="ascii" aria-pressed="false" title="One character per pixel, chosen by brightness (M)">ASCII</button>
+  </span>
+  <button id="pause" aria-pressed="false" title="Space">Pause</button>
+</nav>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
