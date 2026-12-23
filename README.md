@@ -9,6 +9,7 @@ Real-time graphics demos that run in the browser. Plain JavaScript: no libraries
 | [![Chladni plate](demos/chladni/docs/hero.jpg)](demos/chladni/) | **[Chladni plate](demos/chladni/)**: An instrument you can see: sand on a vibrating plate draws the figure of every note. |
 | [![Between windows](demos/between-windows/docs/hero.jpg)](demos/between-windows/) | **[Between windows](demos/between-windows/)**: One particle scene shared by every window you open. Drag them apart and it stretches between them. |
 | [![Terminal](demos/terminal/docs/hero.jpg)](demos/terminal/) | **[Terminal](demos/terminal/)**: 3D graphics made of nothing but text: a ray marcher that runs in a real terminal and in the browser. |
+| [![Pendulum wave](demos/pendulum-wave/docs/hero.jpg)](demos/pendulum-wave/) | **[Pendulum wave](demos/pendulum-wave/)**: A polyrhythm you can see and hear: pendulums drift from unison into waves and snap back on schedule. |
 
 ## Run
 
