@@ -1,0 +1,6 @@
+error: expected the end of the statement, found `let`
+ --> too_many_statements.mote:1:11
+  |
+1 | let a = 1 let b = 2
+  |           ^^^
+  = help: put each statement on its own line, or separate them with `;`

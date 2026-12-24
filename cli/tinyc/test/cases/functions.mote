@@ -1,0 +1,86 @@
+# Functions: recursion, argument order, forward references, mixed types.
+fn main() {
+    println(gcd(1071, 462), " ", ackermann(2, 3), " ", is_even(10), " ", is_odd(7), " ", is_even(7))
+    println(order(1, 2, 3, 4, 5, 6, 7, 8))
+    println(mix(1, 2.5, 3, 4.25), " ", half(7), " ", half(8.0))
+    nothing()
+    println(fallthrough(1), " ", fallthrough(-1), " ", ffall())
+    println(power(2, 10), " ", power(3, 0), " ", hanoi(10))
+    println(depth(100000))
+    let x = 5
+    println(twice(twice(x)) + twice(x + twice(1)))
+    println(changes(10))
+}
+
+fn gcd(a, b) {
+    if b == 0 { return a }
+    return gcd(b, a % b)
+}
+
+fn ackermann(m, n) {
+    if m == 0 { return n + 1 }
+    if n == 0 { return ackermann(m - 1, 1) }
+    return ackermann(m - 1, ackermann(m, n - 1))
+}
+
+fn is_even(n) {
+    if n == 0 { return 1 }
+    return is_odd(n - 1)
+}
+
+fn is_odd(n) {
+    if n == 0 { return 0 }
+    return is_even(n - 1)
+}
+
+# Each argument must land in the right parameter.
+fn order(a, b, c, d, e, f, g, h) {
+    return a + 10 * (b + 10 * (c + 10 * (d + 10 * (e + 10 * (f + 10 * (g + 10 * h))))))
+}
+
+fn mix(a, b: float, c, d: float) -> float {
+    return float(a) + b * 10.0 + float(c) * 100.0 + d * 1000.0
+}
+
+# An int argument is converted when the parameter is a float.
+fn half(x: float) -> float {
+    return x / 2
+}
+
+fn nothing() {
+    println("nothing() ran")
+    return
+}
+
+# Falling off the end of a function that returns a value gives zero.
+fn fallthrough(n) {
+    if n > 0 { return 7 }
+}
+
+fn ffall() -> float {
+}
+
+fn power(base, exp) {
+    let result = 1
+    for i in 0..exp { result *= base }
+    return result
+}
+
+fn hanoi(n) {
+    if n == 0 { return 0 }
+    return hanoi(n - 1) + 1 + hanoi(n - 1)
+}
+
+fn depth(n) {
+    if n == 0 { return 0 }
+    return 1 + depth(n - 1)
+}
+
+fn twice(n) { return n * 2 }
+
+# Parameters are ordinary variables: assigning one does not affect the caller.
+fn changes(n) {
+    n += 1
+    n *= 2
+    return n
+}

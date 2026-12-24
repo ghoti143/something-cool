@@ -1,0 +1,5 @@
+error: expected an int, but this is a string
+ --> mixed_array.mote:1:13
+  |
+1 | let a = [1, "two", 3]
+  |             ^^^^^

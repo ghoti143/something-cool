@@ -1,0 +1,17 @@
+# Raw system calls.
+let pid = syscall(39)                  # getpid
+println(pid > 0)
+print("buffered first, ")
+flush()                                # raw writes bypass the buffer, so flush before mixing
+let n = syscall(1, 1, "raw write\n", 10)
+println(n)
+let msg = bytes(3)
+msg[0] = 'o'; msg[1] = 'k'; msg[2] = '\n'
+let fd = 1
+println(syscall(fd, fd, msg, len(msg)))
+println(syscall(3, 99))                # close(99): -9 is EBADF
+# Time: the clock only moves forward, and sleeping takes at least as long as asked.
+let t0 = clock_ns()
+sleep_ms(30)
+let t1 = clock_ns()
+println(t1 - t0 >= 30000000, " ", t1 - t0 < 2000000000, " ", clock_ms() > 0)

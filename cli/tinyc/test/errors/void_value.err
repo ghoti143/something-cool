@@ -1,0 +1,5 @@
+error: this call returns nothing, so there is no value to store
+ --> void_value.mote:2:9
+  |
+2 | let x = log(1)
+  |         ^^^^^^

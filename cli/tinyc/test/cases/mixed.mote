@@ -1,0 +1,49 @@
+# Mixed int/float operands in every evaluation order the code generator has.
+fn i3() { return 3 }
+fn f2() -> float { return 2.0 }
+fn f05() -> float { return 0.5 }
+let gi = 7
+let gf = 1.25
+
+fn main() {
+    let li = 4
+    let lf = 2.5
+    # both sides are calls (left value parked on the stack)
+    println(i3() + i3(), " ", f2() + f05(), " ", i3() + f05(), " ", f2() + i3())
+    println(i3() - i3() * i3(), " ", f2() - f05() * f2(), " ", i3() / f2(), " ", f2() / i3())
+    # simple right side: constant, local, global
+    println(f2() * 3, " ", f2() * 1.5, " ", f2() * li, " ", f2() * lf, " ", f2() * gi, " ", f2() * gf)
+    println(i3() * 3, " ", i3() * 1.5, " ", i3() * li, " ", i3() * lf, " ", i3() * gi, " ", i3() * gf)
+    # simple left side, computed right side
+    println(10 - i3(), " ", 10 - f2(), " ", 1.5 - i3(), " ", 1.5 - f2())
+    println(li - i3(), " ", li - f2(), " ", lf - i3(), " ", lf - f2())
+    println(gi - i3(), " ", gi - f2(), " ", gf - i3(), " ", gf - f2())
+    println(10 / i3(), " ", 10 / f2(), " ", li * i3(), " ", li + f05(), " ", 100 % i3(), " ", li << i3())
+    # comparisons as values, all type mixes
+    println(i3() < f2(), " ", f2() < i3(), " ", lf > f2(), " ", li >= lf, " ", 3 == i3(), " ", 3.0 == i3(), " ", gf != f2(), " ", 2 > f2(), " ", 2 >= f2())
+    println(lf == 2.5, " ", lf != 2.5, " ", f2() == f2(), " ", f2() != f05(), " ", gf == 1.25, " ", 1.25 == gf, " ", li == 4, " ", 4 != li)
+    # float equality inside conditions, in both jump directions
+    if lf == 2.5 and f2() == 2.0 { print("a") }
+    if lf == 2.0 or f2() == 2.0 { print("b") }
+    if lf != 2.5 or f2() != 2.0 { print("X") } else { print("c") }
+    if not (lf == 2.5) { print("X") } else { print("d") }
+    if not (lf != 2.5) and (lf != 0.0 or lf == 0.0) { print("e") }
+    while lf != 5.0 { lf = lf + 0.5 }
+    println(" ", lf)
+    # swapped integer comparisons (constant or local on the left, call on the right)
+    println(2 < i3(), " ", 3 < i3(), " ", 3 <= i3(), " ", 4 > i3(), " ", 3 > i3(), " ", 3 >= i3(), " ", li > i3(), " ", li <= i3())
+    if 2 < i3() and li > i3() and not (3 > i3()) { println("swapped comparisons branch correctly") }
+    # many float arguments, mixed with ints, constants and conversions
+    println(blend(1, 0.5, 2, 0.25, li, lf, gi, gf))
+    println(blend(i3(), f2(), i3() + 1, f2() * 2, 5, 6, 7, 8))
+    # unary minus and nesting
+    println(-f2(), " ", -(lf - 10), " ", -lf * -lf, " ", -(-(f05())), " ", - -li)
+    println(((1.5 + li) * (lf - 1) - gi / 2) * 2, " ", int(lf) / 2, " ", float(li) / 8)
+    # a float array element on either side
+    let v = [0.5, 1.5, 2.5]
+    println(v[1] * v[2], " ", v[0] + li, " ", li - v[0], " ", v[i3() - 1] / f2(), " ", f2() < v[2], " ", v[2] < f2())
+}
+
+fn blend(a, b: float, c, d: float, e, f: float, g, h: float) -> float {
+    return a + b * 10 + c * 100 + d * 1000 + e * 10000 + f * 100000 + g * 1000000 + h * 10000000
+}

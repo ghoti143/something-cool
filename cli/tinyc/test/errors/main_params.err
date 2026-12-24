@@ -1,0 +1,6 @@
+error: `main` takes no parameters
+ --> main_params.mote:1:4
+  |
+1 | fn main(argc) { return 0 }
+  |    ^^^^
+  = help: use argc() and arg(i) to read command-line arguments

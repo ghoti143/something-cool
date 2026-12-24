@@ -1,0 +1,6 @@
+error: `%` only works on ints, but a float is involved
+ --> modulo_float.mote:1:9
+  |
+1 | println(7.5 % 2)
+  |         ^^^^^^^
+  = help: convert with `int(x)` first

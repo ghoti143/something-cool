@@ -1,0 +1,6 @@
+error: `add` takes 2 arguments, but 3 were given
+ --> wrong_arg_count.mote:2:9
+  |
+2 | println(add(1, 2, 3))
+  |         ^^^^^^^^^^^^
+  = help: it is defined as `fn add(a: int, b: int)`

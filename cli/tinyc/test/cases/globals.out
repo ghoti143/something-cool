@@ -1,0 +1,8 @@
+15 2.0 101 15 global
+12
+13
+2
+1
+7 8 1
+42
+main runs after the top-level code: 15

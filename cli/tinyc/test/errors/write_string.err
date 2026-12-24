@@ -1,0 +1,6 @@
+error: strings are read-only
+ --> write_string.mote:2:1
+  |
+2 | s[0] = 65
+  | ^
+  = help: copy the bytes into a `bytes(n)` buffer to change them

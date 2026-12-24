@@ -1,0 +1,6 @@
+error: unknown variable `nope`
+ --> tabs.mote:2:14
+  |
+2 |  let y = x + nope
+  |              ^^^^
+  = help: declare it first: `let nope = ...`

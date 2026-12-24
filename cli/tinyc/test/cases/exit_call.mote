@@ -1,0 +1,11 @@
+# exit() flushes pending output and stops, even deep inside calls.
+fn deep(n) {
+    if n == 0 {
+        print("bye")
+        exit(3)
+    }
+    deep(n - 1)
+}
+print("hello, ")
+deep(50)
+println("never printed")

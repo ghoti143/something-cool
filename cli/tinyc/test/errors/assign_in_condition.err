@@ -1,0 +1,6 @@
+error: expected `{`, found `=`
+ --> assign_in_condition.mote:2:6
+  |
+2 | if x = 5 { println("five") }
+  |      ^
+  = help: `=` assigns; to compare two values use `==`

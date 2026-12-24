@@ -1,0 +1,35 @@
+# Strings are read-only byte sequences.
+let s = "hello"
+let empty = ""
+println(s, " ", len(s), " ", len(empty), " ", len("literal"), " ", s[0], " ", s[4], " ", s[5])
+println("tab\there", " quote\" backslash\\ hex\x41\x42 e-acute é nul-free")
+println("a", "b", 1, "c", 2.5, "d", s, "e")
+print("no newline")
+print("\n")
+println()
+println("")
+
+fn shout(t: str) {
+    let i = 0
+    while t[i] != 0 {
+        let c = t[i]
+        if c >= 'a' and c <= 'z' { c -= 32 }
+        putc(c)
+        i += 1
+    }
+    putc('\n')
+}
+fn pick(n) -> str {
+    if n == 0 { return "zero" }
+    if n == 1 { return "one" }
+    return "many"
+}
+shout(s)
+shout(pick(1))
+println(pick(0), " ", pick(1), " ", pick(2), " ", len(pick(2)))
+println(parse_int("42"), " ", parse_int("-17"), " ", parse_int("  +8x"), " ", parse_int("abc"), " ", parse_int("007"))
+print_pad(5, 4); print_pad(-5, 4); print_pad(12345, 4); print_pad(0, 2); println("|")
+# The same literal twice shares storage.
+let p = "shared"
+let q = "shared"
+println(p[0] == q[0], " ", s[1] == 'e')

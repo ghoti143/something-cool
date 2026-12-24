@@ -1,0 +1,6 @@
+error: `x` is already defined in this block
+ --> redefined.mote:3:5
+  |
+3 |     let x = 2
+  |     ^^^^^^^^^
+  = help: to change its value, drop the `let`: `x = ...`

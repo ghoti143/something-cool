@@ -1,0 +1,5 @@
+let a = array(3)
+println("before")
+let i = 3
+a[i] = 1
+println("after")

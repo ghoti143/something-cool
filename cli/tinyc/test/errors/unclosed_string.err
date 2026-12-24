@@ -1,0 +1,6 @@
+error: this string is never closed
+ --> unclosed_string.mote:1:9
+  |
+1 | println("hello)
+  |         ^
+  = help: strings end with `"` on the same line; use `\n` for a line break

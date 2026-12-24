@@ -1,0 +1,6 @@
+error: unknown variable `totl`
+ --> unknown_variable.mote:2:9
+  |
+2 | println(totl + 1)
+  |         ^^^^
+  = help: did you mean `total`?

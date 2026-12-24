@@ -1,0 +1,5 @@
+error: `f` returns float, so `return` needs a value
+ --> return_value_from_nothing.mote:5:5
+  |
+5 |     return
+  |     ^^^^^^

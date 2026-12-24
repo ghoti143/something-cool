@@ -1,0 +1,31 @@
+# Odd corners of the syntax.
+let a = 1; let b = 2;
+let long = a
+    + b
+    * 3
+println(long)
+let neg = a
+-b                  # a new statement: `-` does not continue the line above
+println(neg)
+fn f(x) { return x }
+let r = f(
+    10
+) + f(20,)
+println(r)
+let v = [
+    1,
+    2,
+    3,
+]
+println(v[0] + v[2], " ", (a + b) * (a + b), " ", ((((5)))))
+if a == 1 { println("one-line if") } else { println("else") }
+if a
+    == 1 and
+    b == 2 {
+    println("split condition")
+}
+while 0 { }
+for i in 0..0 { }
+fn empty() { }
+empty()
+# comment at the end without a newline

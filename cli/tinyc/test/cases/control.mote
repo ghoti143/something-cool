@@ -1,0 +1,87 @@
+# Control flow.
+fn say(n) {
+    print("<", n, ">")
+    return n
+}
+
+fn classify(n) {
+    if n < 0 { return -1 } else if n == 0 { return 0 } else if n < 10 { return 1 }
+    return 2
+}
+
+fn main() {
+    println(classify(-5), " ", classify(0), " ", classify(7), " ", classify(70))
+
+    # while with break and continue
+    let i = 0
+    let sum = 0
+    while 1 {
+        i += 1
+        if i > 100 { break }
+        if i % 2 == 0 { continue }
+        sum += i
+    }
+    println("sum of odd numbers below 100: ", sum)
+
+    # for: ordinary, empty, backwards (empty), nested, with a computed end
+    for k in 0..5 { print(k) }
+    println()
+    for k in 5..5 { print("never") }
+    for k in 5..0 { print("never") }
+    let n = 4
+    for row in 1..n + 1 {
+        for col in 0..row { print("*") }
+        println()
+    }
+    # the end of a range is evaluated once
+    let end = 3
+    for k in 0..end {
+        end = 100
+        print(k)
+    }
+    println()
+    # continue inside for still advances
+    for k in 0..10 {
+        if k % 3 != 0 { continue }
+        print(k, " ")
+    }
+    println()
+    # assigning the loop variable
+    for k in 0..10 {
+        print(k, " ")
+        k += 2
+    }
+    println()
+
+    # short-circuit: the right side must not run when the left decides
+    if say(0) and say(1) { print(" yes") } else { print(" no") }
+    println()
+    if say(1) or say(2) { print(" yes") } else { print(" no") }
+    println()
+    if say(0) or say(3) and say(0) or not say(4) { print(" yes") } else { print(" no") }
+    println()
+    let v = say(5) and say(6)
+    let w = say(0) or say(0)
+    println(" ", v, " ", w, " ", not w, " ", (3 < 4) + (4 < 3), " ", 1 and 2, " ", 0 or 7)
+
+    # nested loops with break only leaving the inner one
+    let found = 0
+    for x in 1..20 {
+        for y in x..20 {
+            if x * x + y * y == 100 {
+                print("(", x, ",", y, ") ")
+                found += 1
+                break
+            }
+        }
+    }
+    println(found)
+    # while with a compound condition
+    let p = 0
+    let q = 10
+    while p < q and q > 5 or p == 0 {
+        p += 2
+        q -= 1
+    }
+    println(p, " ", q)
+}

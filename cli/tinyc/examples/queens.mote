@@ -1,0 +1,57 @@
+# N queens: in how many ways can N queens stand on an N x N board so that no
+# two attack each other?  Solved with the classic bitmask backtracking search:
+# three bit sets say which columns and diagonals are already under attack.
+
+let board = array(16)      # board[row] = column of the queen in that row
+let recording = 0          # 1 while looking for the first solution to draw
+
+fn solve(n, row, cols, diag1, diag2) {
+    if row == n {
+        recording = 0                     # board[] now holds a full solution
+        return 1
+    }
+    let total = 0
+    let free = ~(cols | diag1 | diag2) & ((1 << n) - 1)
+    while free != 0 {
+        let bit = free & -free            # lowest free square
+        free = free ^ bit
+        if recording {
+            let c = 0
+            while (bit >> c) != 1 { c += 1 }
+            board[row] = c
+        }
+        total += solve(n, row + 1, cols | bit, (diag1 | bit) << 1, (diag2 | bit) >> 1)
+    }
+    return total
+}
+
+fn draw(n) {
+    for row in 0..n {
+        for col in 0..n {
+            # Chessboard squares, two characters wide.
+            if (row + col) % 2 == 0 {
+                print("\e[48;5;180m")
+            } else {
+                print("\e[48;5;94m")
+            }
+            if board[row] == col {
+                print("\e[30m♛ ")
+            } else {
+                print("  ")
+            }
+        }
+        println("\e[0m")
+    }
+}
+
+fn main() {
+    println(" n   solutions")
+    for n in 1..13 {
+        recording = n == 8                # remember one solution for n = 8
+        let count = solve(n, 0, 0, 0, 0)
+        print_pad(n, 2)
+        print_pad(count, 12)
+        println()
+        if n == 8 { draw(8) }
+    }
+}

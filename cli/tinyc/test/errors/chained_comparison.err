@@ -1,0 +1,6 @@
+error: comparisons cannot be chained
+ --> chained_comparison.mote:2:10
+  |
+2 | if 0 < x < 10 { println("in range") }
+  |          ^
+  = help: write `a < b and b < c` instead of `a < b < c`

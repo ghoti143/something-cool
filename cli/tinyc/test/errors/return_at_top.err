@@ -1,0 +1,6 @@
+error: `return` outside of a function
+ --> return_at_top.mote:1:1
+  |
+1 | return 5
+  | ^^^^^^^^
+  = help: to stop the program here, call `exit(0)`

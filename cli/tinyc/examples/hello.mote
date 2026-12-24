@@ -1,0 +1,3 @@
+# The smallest useful program.  Statements outside any function run first,
+# so a whole program can be a single line.
+println("Hello, world!")

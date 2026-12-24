@@ -1,0 +1,6 @@
+error: expected `=`, found the end of the file
+ --> let_without_value.mote:1:6
+  |
+1 | let x
+  |      ^
+  = help: every variable needs a starting value: `let x = 0`

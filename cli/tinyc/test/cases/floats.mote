@@ -1,0 +1,39 @@
+# Floating point: arithmetic, conversion, comparison, printing.
+let x = 1.5
+let n = 4
+println(x + 2.25, " ", x - 2, " ", x * n, " ", n / x, " ", 7 / 2, " ", 7 / 2.0, " ", -x)
+println(n + x, " ", 2 * x + 1, " ", (n + 1) * (x + 1.0), " ", 10 - x * x)
+println(int(3.99), " ", int(-3.99), " ", float(7), " ", int(x * 10.0), " ", int(1.0e10))
+println(x < 2, " ", x <= 1.5, " ", x > 1.5, " ", x >= 1.5, " ", x == 1.5, " ", x != 1.5, " ", 1 < x, " ", n > x)
+# NaN compares false with everything, except != which is true.
+let nan = 0.0 / 0.0
+let zero = 0.0
+nan = zero / zero
+println(nan < 1.0, " ", nan > 1.0, " ", nan <= 1.0, " ", nan >= 1.0, " ", nan == nan, " ", nan != nan, " ", 1.0 < nan)
+if nan == nan { println("nan equals itself?!") } else { println("nan != nan") }
+if nan != nan { println("ok") }
+if nan < 0.0 or nan >= 0.0 { println("ordered?!") } else { println("unordered") }
+if not (nan == 1.0) and not (1.0 > nan) { println("ok") }
+# Printing.
+println(0.0, " ", 1.0, " ", -1.0, " ", 0.5, " ", 3.141592653589793, " ", 1.0 / 3.0, " ", 2.0 / 3.0)
+println(123456.789, " ", 0.1 + 0.2, " ", 100.0, " ", 1.0e6, " ", 999999.9999999, " ", 0.000001)
+println(1.0e15, " ", 1.5e300, " ", 2.5e-7, " ", 0.0001, " ", 0.00009999, " ", 123456789012345.0)
+println(nan, " ", 1.0 / zero, " ", -1.0 / zero, " ", -0.0)
+print_fixed(3.14159, 2); print(" "); print_fixed(2.5, 0); print(" "); print_fixed(-0.125, 3); print(" "); print_fixed(99.999, 1); println()
+# Library.
+println(sqrt(2.0), " ", sqrt(16), " ", floor(2.7), " ", floor(-2.7), " ", floor(-3.0), " ", fabs(-2.5), " ", fmin(1.0, 2.0), " ", fmax(1.0, 2.0))
+println(float_bits(1.0), " ", bits_float(4611686018427387904), " ", float_bits(-0.0) == 1 << 63)
+# Floats through variables, compound assignment and a loop (Leibniz series for pi).
+let sum = 0.0
+let sign = 1.0
+for k in 0..200000 {
+    sum += sign / (2 * k + 1)
+    sign = -sign
+}
+print_fixed(4.0 * sum, 4)
+println()
+let acc: float = 1
+acc *= 3
+acc /= 4
+acc -= 0.25
+println(acc)

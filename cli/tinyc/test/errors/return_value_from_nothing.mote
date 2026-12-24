@@ -1,0 +1,6 @@
+fn log(n) {
+    println(n)
+}
+fn f() -> float {
+    return
+}

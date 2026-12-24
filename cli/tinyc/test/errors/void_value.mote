@@ -1,0 +1,2 @@
+fn log(n) { println(n) }
+let x = log(1)

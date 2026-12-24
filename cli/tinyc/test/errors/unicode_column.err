@@ -1,0 +1,6 @@
+error: unknown variable `missing`
+ --> unicode_column.mote:1:24
+  |
+1 | println("héllo wörld", missing)
+  |                        ^^^^^^^
+  = help: declare it first: `let missing = ...`

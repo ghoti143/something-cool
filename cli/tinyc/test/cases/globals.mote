@@ -1,0 +1,43 @@
+# Globals, scopes and shadowing.
+let total = 0
+let ratio = 0.5
+let name = "global"
+
+fn bump(n) {
+    total += n
+    ratio = ratio * 2
+    return total
+}
+
+fn shadow() {
+    let total = 100           # a local with the same name hides the global
+    total += 1
+    return total
+}
+
+bump(5)
+bump(10)
+println(total, " ", ratio, " ", shadow(), " ", total, " ", name)
+
+let x = 1
+if x == 1 {
+    let x = 2                 # block-local
+    let y = 10
+    println(x + y)
+    if y == 10 {
+        let x = 3
+        println(x + y)
+    }
+    println(x)
+}
+println(x)
+for x in 7..9 { print(x, " ") }
+println(x)
+# Globals declared later in the file are visible inside functions.
+fn late() { return later * 2 }
+let later = 21
+println(late())
+fn main() {
+    println("main runs after the top-level code: ", total)
+    return 0
+}

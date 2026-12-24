@@ -1,0 +1,6 @@
+error: unknown function `sqare`
+ --> unknown_function.mote:2:9
+  |
+2 | println(sqare(3))
+  |         ^^^^^
+  = help: did you mean `square`?

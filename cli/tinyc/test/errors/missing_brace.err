@@ -1,0 +1,5 @@
+error: this `{` is never closed
+ --> missing_brace.mote:1:11
+  |
+1 | fn main() {
+  |           ^

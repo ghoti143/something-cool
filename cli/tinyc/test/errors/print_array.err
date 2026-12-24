@@ -1,0 +1,6 @@
+error: cannot print an [int] array
+ --> print_array.mote:2:17
+  |
+2 | println("a = ", a)
+  |                 ^
+  = help: print the elements one by one in a loop

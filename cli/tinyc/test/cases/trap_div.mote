@@ -1,0 +1,5 @@
+fn ratio(a, b) {
+    return a / b
+}
+println(ratio(10, 2))
+println(ratio(1, 0))

@@ -1,0 +1,5 @@
+error: function `f` is defined twice
+ --> duplicate_function.mote:2:4
+  |
+2 | fn f() { }
+  |    ^

@@ -1,0 +1,6 @@
+error: cannot index an int
+ --> index_number.mote:2:9
+  |
+2 | println(n[0])
+  |         ^
+  = help: only arrays, byte buffers and strings have elements

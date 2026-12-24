@@ -1,0 +1,5 @@
+error: `print` is a built-in function and cannot be redefined
+ --> builtin_redefined.mote:1:4
+  |
+1 | fn print(x) { }
+  |    ^^^^^

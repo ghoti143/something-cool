@@ -1,0 +1,58 @@
+# Quicksort on 300,000 pseudo-random numbers, then a check that it worked.
+
+fn quicksort(a: [int], lo, hi) {
+    while lo < hi {
+        # Median-of-three pivot, then Hoare partition.
+        let mid = lo + (hi - lo) / 2
+        let p = a[mid]
+        if (a[lo] <= p) != (a[lo] <= a[hi]) { p = a[lo] } else if (a[hi] <= p) != (a[hi] <= a[lo]) { p = a[hi] }
+        let i = lo
+        let j = hi
+        while i <= j {
+            while a[i] < p { i += 1 }
+            while a[j] > p { j -= 1 }
+            if i <= j {
+                let t = a[i]
+                a[i] = a[j]
+                a[j] = t
+                i += 1
+                j -= 1
+            }
+        }
+        # Recurse into the smaller half, loop on the larger: the stack stays shallow.
+        if j - lo < hi - i {
+            quicksort(a, lo, j)
+            lo = i
+        } else {
+            quicksort(a, i, hi)
+            hi = j
+        }
+    }
+}
+
+fn main() {
+    let n = 300000
+    let a = array(n)
+    seed(2024)
+    let sum = 0
+    for i in 0..n {
+        a[i] = rand() % 1000000
+        sum += a[i]
+    }
+    quicksort(a, 0, n - 1)
+
+    let ok = 1
+    let after = a[0]
+    for i in 1..n {
+        if a[i - 1] > a[i] { ok = 0 }
+        after += a[i]
+    }
+    println("sorted ", n, " numbers")
+    println("smallest: ", a[0], " ", a[1], " ", a[2], "   largest: ", a[n - 3], " ", a[n - 2], " ", a[n - 1])
+    if ok and after == sum {
+        println("order and checksum verified")
+        return 0
+    }
+    println("SORT FAILED")
+    return 1
+}

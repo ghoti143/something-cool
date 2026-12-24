@@ -1,0 +1,28 @@
+# Integer arithmetic: precedence, signs, wrapping, bit operations.
+let a = 17
+let b = 5
+let z = 0
+println(a + b * 2, " ", (a + b) * 2, " ", a - b - 2, " ", a - (b - 2))
+println(a / b, " ", a % b, " ", -a / b, " ", -a % b, " ", a / -b, " ", a % -b)
+println(a & b, " ", a | b, " ", a ^ b, " ", ~a, " ", a << 3, " ", -a >> 2, " ", a >> 1)
+println(a == 17, " ", a != 17, " ", a < b, " ", a <= 17, " ", a > b, " ", a >= 18)
+# Operators with a constant on the left and a call on the right.
+fn five() { return 5 }
+println(100 - five(), " ", 100 / five(), " ", 2 << five(), " ", 3 < five(), " ", 7 % five(), " ", a - five())
+# 64-bit wrap-around, like the machine does it.
+let big = 9223372036854775807
+println(big, " ", big + 1, " ", big * 2, " ", -big - 1)
+println(0x7FFFFFFF + 1, " ", 0xFF, " ", 1_000_000 * 1_000_000, " ", 1 << 62, " ", 1 << 63)
+println('A', " ", 'a' - 'A', " ", '\n', " ", '\x7f', " ", '\\')
+# Constants too wide for a 32-bit immediate.
+let wide = 0x123456789
+println(wide + 0x100000000, " ", wide * 3, " ", wide & 0xF00000000, " ", wide == 0x123456789, " ", wide % 0x100000001)
+# Compound assignment.
+let c = 10
+c += 5; c -= 3; c *= 4; c /= 5; c %= 7
+println(c, " ", z + 0, " ", -z, " ", not z, " ", not a)
+# Unary operators stack.
+println(- -a, " ", ~~a, " ", -(-(a)), " ", not not a, " ", -a * -b)
+# Variable shift counts.
+let s = 4
+println(1 << s, " ", 256 >> s, " ", -256 >> s, " ", a << b)

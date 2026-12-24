@@ -1,0 +1,107 @@
+# Ripples: an animated interference pattern.
+#
+# Three wave sources drift around the screen on slow orbits.  Each pixel adds
+# up the three waves reaching it, and the sum picks a colour.  Like the
+# Mandelbrot example, each character cell shows two pixels.
+#
+#   usage: ripples [frames] [seed] [columns] [rows]
+#   (frames = 0 runs until you press Ctrl-C)
+
+let frames = 150
+let the_seed = 1
+let cols = 80
+let rows = 24
+if argc() > 1 { frames = parse_int(arg(1)) }
+if argc() > 2 { the_seed = parse_int(arg(2)) }
+if argc() > 3 { cols = parse_int(arg(3)) }
+if argc() > 4 { rows = parse_int(arg(4)) }
+
+let sources = 3
+let orbit_x = floats(sources)      # centre of each source's orbit
+let orbit_y = floats(sources)
+let radius = floats(sources)
+let speed = floats(sources)
+let phase = floats(sources)
+let wavelength = floats(sources)
+let sx = floats(sources)           # where each source is in this frame
+let sy = floats(sources)
+
+# sin() costs a function call and a polynomial; the picture needs several per
+# pixel, so look them up in a table instead.
+let table = floats(1024)
+for i in 0..1024 {
+    table[i] = sin(float(i) * 6.283185307179586 / 1024.0)
+}
+
+# sin(2*pi*turns): `turns` is measured in whole cycles.
+fn wave(turns: float) -> float {
+    return table[int(turns * 1024.0) & 1023]
+}
+
+fn setup() {
+    seed(the_seed)
+    let width = float(cols)
+    let height = float(2 * rows)
+    for s in 0..sources {
+        orbit_x[s] = width * (0.25 + 0.5 * frand())
+        orbit_y[s] = height * (0.25 + 0.5 * frand())
+        radius[s] = height * (0.15 + 0.35 * frand())
+        speed[s] = 0.004 + 0.006 * frand()
+        if s % 2 == 1 { speed[s] = -speed[s] }
+        phase[s] = frand()
+        wavelength[s] = 7.0 + 9.0 * frand()
+    }
+}
+
+# The colour of one pixel at time t, packed as 0xRRGGBB.
+fn pixel(x, y, t: float) {
+    let sum = 0.0
+    for s in 0..sources {
+        let ddx = float(x) - sx[s]
+        let ddy = float(y) - sy[s]
+        let dist = sqrt(ddx * ddx + ddy * ddy)
+        # +1000 keeps the argument positive so the table index is simple.
+        sum = sum + wave(dist / wavelength[s] - t * 0.02 + 1000.0)
+    }
+    # sum is in -3..3.  Fold it into a brightness v in 0..1, then run v
+    # through a deep-sea palette: navy -> teal -> pale foam.
+    let v = 0.5 + 0.5 * wave(sum * 0.17 + t * 0.003 + 1000.0)
+    let glow = 0.5 + 0.5 * wave(t * 0.004 + 1000.0)      # slow warm/cool drift
+    let r = int(8.0 + (150.0 + 90.0 * glow) * v * v * v)
+    let g = int(22.0 + 215.0 * v * v)
+    let b = int(70.0 + (180.0 - 60.0 * glow) * v)
+    return (r << 16) | (g << 8) | b
+}
+
+fn frame(n) {
+    let t = float(n)
+    for s in 0..sources {
+        let a = phase[s] + t * speed[s] + 1000.0
+        sx[s] = orbit_x[s] + radius[s] * 1.6 * wave(a + 0.25)
+        sy[s] = orbit_y[s] + radius[s] * wave(a)
+    }
+    print("\e[H")                              # cursor to the top-left corner
+    for row in 0..rows {
+        for col in 0..cols {
+            let top = pixel(col, 2 * row, t)
+            let bottom = pixel(col, 2 * row + 1, t)
+            print("\e[38;2;", top >> 16, ";", (top >> 8) & 255, ";", top & 255, "m")
+            print("\e[48;2;", bottom >> 16, ";", (bottom >> 8) & 255, ";", bottom & 255, "m▀")
+        }
+        if row < rows - 1 { print("\e[0m\n") }
+    }
+    print("\e[0m")
+}
+
+setup()
+print("\e[2J\e[?25l")                          # clear the screen, hide the cursor
+let n = 0
+while frames == 0 or n < frames {
+    let started = clock_ns()
+    frame(n)
+    # Aim for 30 frames per second, whatever the drawing cost.
+    let spent_ms = (clock_ns() - started) / 1000000
+    sleep_ms(max(33 - spent_ms, 1))
+    n += 1
+}
+println("\e[?25h")                             # show the cursor again

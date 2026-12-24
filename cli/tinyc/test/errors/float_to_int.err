@@ -1,0 +1,6 @@
+error: expected an int, but this is a float
+ --> float_to_int.mote:3:14
+  |
+3 | println(half(x))
+  |              ^
+  = help: floats are not converted silently; use `int(x)` to truncate

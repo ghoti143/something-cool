@@ -1,0 +1,125 @@
+# A random maze, carved and then solved.
+#
+# Carving: a depth-first walk that knocks down walls into unvisited cells
+# (the "recursive backtracker", done here with an explicit stack).
+# Solving: a breadth-first search from the top-left to the bottom-right,
+# which finds the shortest path; it is drawn as a colour gradient.
+#
+#   usage: maze [seed] [width] [height]
+
+let w = 26
+let h = 11
+let the_seed = 7
+if argc() > 1 { the_seed = parse_int(arg(1)) }
+if argc() > 2 { w = parse_int(arg(2)) }
+if argc() > 3 { h = parse_int(arg(3)) }
+if w < 2 or h < 2 or w > 500 or h > 500 {
+    println("maze: width and height must be between 2 and 500")
+    exit(2)
+}
+
+# The maze is a grid of tiles (2w+1) x (2h+1): cells sit at odd coordinates,
+# and the tiles between them are walls that may be opened.
+let tw = 2 * w + 1
+let th = 2 * h + 1
+let open = bytes(tw * th)          # 1 = passage, 0 = wall
+let dx = [1, 0, -1, 0]
+let dy = [0, 1, 0, -1]
+
+fn carve() {
+    let stack = array(w * h)
+    let top = 0
+    stack[0] = tw + 1              # tile (1, 1)
+    open[tw + 1] = 1
+    while top >= 0 {
+        let at = stack[top]
+        let x = at % tw
+        let y = at / tw
+        # Try the four directions starting from a random one.
+        let first = rand() % 4
+        let moved = 0
+        for k in 0..4 {
+            let d = (first + k) % 4
+            let nx = x + 2 * dx[d]
+            let ny = y + 2 * dy[d]
+            if nx > 0 and ny > 0 and nx < tw and ny < th and open[ny * tw + nx] == 0 {
+                open[(y + dy[d]) * tw + x + dx[d]] = 1       # the wall between
+                open[ny * tw + nx] = 1
+                top += 1
+                stack[top] = ny * tw + nx
+                moved = 1
+                break
+            }
+        }
+        if moved == 0 { top -= 1 }                           # dead end: back up
+    }
+}
+
+# Breadth-first search; returns the length of the path and marks it in `path`
+# with the step number (1 = start).
+let path = array(tw * th)
+
+fn solve() {
+    let from = array(tw * th)      # the tile we came from, plus 1
+    let queue = array(tw * th)
+    let start = tw + 1
+    let goal = (th - 2) * tw + tw - 2
+    let head = 0
+    let tail = 1
+    queue[0] = start
+    from[start] = start + 1
+    while head < tail and from[goal] == 0 {
+        let at = queue[head]
+        head += 1
+        for d in 0..4 {
+            let next = at + dx[d] + dy[d] * tw
+            if open[next] and from[next] == 0 {
+                from[next] = at + 1
+                queue[tail] = next
+                tail += 1
+            }
+        }
+    }
+    # Walk back from the goal, counting, then number the tiles forwards.
+    let length = 1
+    let at = goal
+    while at != start {
+        at = from[at] - 1
+        length += 1
+    }
+    at = goal
+    let step = length
+    while step > 0 {
+        path[at] = step
+        at = from[at] - 1
+        step -= 1
+    }
+    return length
+}
+
+fn draw(length) {
+    for y in 0..th {
+        for x in 0..tw {
+            let t = y * tw + x
+            if path[t] > 0 {
+                # Gradient along the path: teal -> gold -> magenta.
+                let f = float(path[t]) / float(length)
+                let r = int(40.0 + 215.0 * f)
+                let g = int(200.0 - 120.0 * f * f)
+                let b = int(170.0 - 150.0 * f + 180.0 * f * f * f)
+                print("\e[48;2;", r, ";", g, ";", min(b, 255), "m  ")
+            } else if open[t] {
+                print("\e[48;2;22;24;34m  ")
+            } else {
+                print("\e[48;2;74;82;110m  ")
+            }
+        }
+        println("\e[0m")
+    }
+}
+
+seed(the_seed)
+carve()
+let length = solve()
+draw(length)
+println("maze ", w, " x ", h, ", seed ", the_seed, ": shortest path is ", (length + 1) / 2, " cells long")

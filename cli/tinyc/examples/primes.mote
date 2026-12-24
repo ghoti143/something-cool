@@ -1,0 +1,27 @@
+# Sieve of Eratosthenes over a byte buffer.
+let limit = 2000000
+let composite = bytes(limit + 1)      # zero-filled: 0 means "maybe prime"
+
+let i = 2
+while i * i <= limit {
+    if composite[i] == 0 {
+        let j = i * i
+        while j <= limit {
+            composite[j] = 1
+            j += i
+        }
+    }
+    i += 1
+}
+
+let count = 0
+let last = 0
+for n in 2..limit + 1 {
+    if composite[n] == 0 {
+        count += 1
+        last = n
+        if count <= 15 { print(n, " ") }
+    }
+}
+println("...")
+println(count, " primes below ", limit, "; the largest is ", last)

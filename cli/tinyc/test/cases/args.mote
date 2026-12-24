@@ -1,0 +1,4 @@
+println(argc() - 1, " arguments")
+for i in 1..argc() {
+    println(i, ": ", arg(i), " (", len(arg(i)), " bytes, as a number: ", parse_int(arg(i)), ")")
+}

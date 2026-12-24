@@ -1,0 +1,3 @@
+fn half(n) { return n / 2 }
+let x = 2.5
+println(half(x))

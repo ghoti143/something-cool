@@ -1,0 +1,4 @@
+fn main() {
+    println("leaving with 42")
+    return 42
+}

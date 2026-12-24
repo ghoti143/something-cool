@@ -1,0 +1,6 @@
+error: `+` needs numbers, but this is a string
+ --> string_plus.mote:2:9
+  |
+2 | println("hello " + name)
+  |         ^^^^^^^^
+  = help: strings cannot be joined; print the pieces one after another: `print(a, b)`

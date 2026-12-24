@@ -1,0 +1,6 @@
+fn get(v: bytes, i) {
+    return v[i]
+}
+let b = bytes(8)
+print(get(b, 7))
+print(get(b, -1))

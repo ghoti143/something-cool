@@ -1,0 +1,15 @@
+# Recursion: the naive Fibonacci, which makes millions of calls.
+fn fib(n) {
+    if n < 2 { return n }
+    return fib(n - 1) + fib(n - 2)
+}
+
+fn main() {
+    print("first 20:")
+    for i in 0..20 {
+        print(" ", fib(i))
+    }
+    println()
+    # fib(32) takes about 7 million calls.
+    println("fib(32) = ", fib(32))
+}

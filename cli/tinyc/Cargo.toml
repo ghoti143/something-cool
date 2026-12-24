@@ -1,0 +1,29 @@
+[package]
+name = "mote"
+version = "0.1.0"
+edition = "2021"
+description = "Mote: a tiny compiler that writes static x86-64 Linux ELF executables byte by byte"
+
+# No dependencies: standard library only.
+[dependencies]
+
+[lib]
+name = "mote"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mote"
+path = "src/main.rs"
+
+# The brief for this monorepo keeps tests in test/, not cargo's default tests/.
+[[test]]
+name = "e2e"
+path = "test/e2e.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
+panic = "abort"
+
+[profile.dev]
+opt-level = 1

@@ -1,0 +1,5 @@
+error: division by zero
+ --> divide_by_zero.mote:2:9
+  |
+2 | println(x / 0)
+  |         ^^^^^

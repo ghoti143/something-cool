@@ -1,0 +1,6 @@
+error: unknown variable `count`
+ --> not_declared.mote:1:1
+  |
+1 | count = 5
+  | ^^^^^
+  = help: declare it first: `let count = ...`

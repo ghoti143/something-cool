@@ -1,0 +1,6 @@
+error: expected a variable name after `let`, found `for`
+ --> keyword_as_name.mote:1:5
+  |
+1 | let for = 3
+  |     ^^^
+  = help: this word is reserved by the language; pick another name

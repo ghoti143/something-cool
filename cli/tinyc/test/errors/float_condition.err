@@ -1,0 +1,6 @@
+error: a condition must be an int (0 is false), but this is a float
+ --> float_condition.mote:2:4
+  |
+2 | if x { println("yes") }
+  |    ^
+  = help: compare it with something, for example `x != 0.0`
