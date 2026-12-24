@@ -10,6 +10,7 @@ Real-time graphics demos that run in the browser. Plain JavaScript: no libraries
 | [![Between windows](demos/between-windows/docs/hero.jpg)](demos/between-windows/) | **[Between windows](demos/between-windows/)**: One particle scene shared by every window you open. Drag them apart and it stretches between them. |
 | [![Terminal](demos/terminal/docs/hero.jpg)](demos/terminal/) | **[Terminal](demos/terminal/)**: 3D graphics made of nothing but text: a ray marcher that runs in a real terminal and in the browser. |
 | [![Pendulum wave](demos/pendulum-wave/docs/hero.jpg)](demos/pendulum-wave/) | **[Pendulum wave](demos/pendulum-wave/)**: A polyrhythm you can see and hear: pendulums drift from unison into waves and snap back on schedule. |
+| [![Learning to see](demos/learning-to-see/docs/hero.jpg)](demos/learning-to-see/) | **[Learning to see](demos/learning-to-see/)**: Watch a small neural network learn to paint a picture from scratch, with hand-written backpropagation. |
 
 ## Run
 
