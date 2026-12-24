@@ -1,5 +1,7 @@
 # Something cool
 
+**Live: https://ghoti143.github.io/something-cool/**
+
 Real-time graphics demos that run in the browser. Plain JavaScript: no libraries, no build step.
 
 | | |
