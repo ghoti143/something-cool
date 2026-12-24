@@ -8,7 +8,7 @@ grid of coloured characters, and the same file drives a real terminal and a web 
 **Run it in a terminal** (node 18 or later, nothing to install):
 
 ```
-node demos/terminal/run.js
+node web/terminal/run.js
 ```
 
 | Key | Does |

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * The terminal front end: `node demos/terminal/run.js`.
+ * The terminal front end: `node web/terminal/run.js`.
  * It asks src/render.js for a grid of coloured characters and writes it out as ANSI escape codes.
  *
  *   --scene gyroid|knot|blobs|tunnel (or 1-4)   --mode half|ascii   --colors 24|256

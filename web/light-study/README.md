@@ -71,7 +71,7 @@ Licence, or simply left out:
 
 ## Checking it
 
-`node --test demos/light-study/test/*.test.mjs` runs 16 tests of the maths in `src/optics.js`:
+`node --test web/light-study/test/*.test.mjs` runs 16 tests of the maths in `src/optics.js`:
 intersections, Snell and Fresnel, the sampling distributions, the camera and lens, and the scene's
 layout. The shader has its own copy of those routines in GLSL, which node cannot run. To compare the
 two, open the page with `?debug=depth`: it then renders the distance to the first surface, and
