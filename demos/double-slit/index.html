@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Double slit</title>
+<meta name="claude:search" content="A live quantum mechanics sandbox that solves the two-dimensional Schrödinger equation on the GPU. A wave packet flies at a wall with two slits and builds an interference pattern, one detection at a time, on a screen at the far side. Draw or erase walls, drag to launch packets, change the energy and slit separation, or try tunnelling, a quantum corral and a harmonic well. Glowing mint and gold wavefronts on a dark green instrument panel with an amber detector trace.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Schrödinger equation solved live: fire wave packets at slits and walls you draw, and watch the interference pattern build.">
+<meta name="theme-color" content="#040c0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040c0b'/%3E%3Cpath d='M13 4v8m0 3v2m0 3v8' stroke='%23dcf7ea' stroke-width='2.5'/%3E%3Cpath d='M17 13.5q9 2.5 9 2.5t-9 2.5' fill='none' stroke='%23ffa942' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { color-scheme: dark; --ink: #e4f3eb; --soft: #93aca1; --line: #6b9e8c55; --amber: #ffa942; --mint: #9df5cf; --bg: #040c0b;
+  --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif; --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--bg); color: var(--ink); font: 400 16px/1.4 var(--serif); }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#view[data-tool=erase] { cursor: cell; }
+#view[data-tool=launch] { cursor: alias; }
+#top, #panel { position: fixed; left: 0; right: 0; padding-inline: clamp(14px, 2.6vw, 40px); pointer-events: none; transition: opacity .5s; }
+#top { top: 0; padding-top: clamp(12px, 2vw, 24px); display: flex; gap: 6px 32px; align-items: center; flex-wrap: wrap; }
+h1 { margin: 0; font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+#top p { flex: 1 1 300px; margin: 0; color: var(--soft); max-width: 92ch; font-size: 16px; line-height: 1.32; text-wrap: pretty; }
+.narrow { display: none; }
+#panel { bottom: 0; padding-bottom: clamp(10px, 1.8vw, 22px); display: grid; gap: 8px; font-family: var(--mono); font-size: 13px; }
+.first { display: flex; gap: 8px 28px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+dl { margin: 0; display: flex; gap: 6px 26px; flex-wrap: wrap; }
+dt { font-size: 12px; color: var(--soft); white-space: nowrap; }
+dt::first-letter { text-transform: uppercase; }
+dd { margin: 0; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 5ch; }
+#fringe { min-width: 18ch; } #energy { min-width: 19ch; } #speed { min-width: 18ch; }
+.strip { display: flex; gap: 8px; align-items: center; pointer-events: auto; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding: 3px 4px; }
+.strip::-webkit-scrollbar { display: none; }
+#scenes { display: contents; }
+.group { display: flex; flex: none; }
+.group button { border-radius: 0; margin-left: -1px; }
+.group button:first-child { border-radius: 6px 0 0 6px; margin-left: 0; }
+.group button:last-child { border-radius: 0 6px 6px 0; }
+button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; background: #071512d9; color: var(--ink); font: inherit; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+button:hover { border-color: #9dd8c2; }
+button[aria-pressed=true] { background: var(--mint); border-color: var(--mint); color: #04201a; font-weight: 500; position: relative; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; position: relative; }
+label { flex: 1 1 190px; max-width: 300px; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 10px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #071512d9; white-space: nowrap; }
+label.off { opacity: .4; }
+label output { justify-self: end; color: var(--amber); font-variant-numeric: tabular-nums; }
+label input { grid-column: 1 / -1; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 20px; margin: -4px 0 2px; background: none; cursor: ew-resize; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #6b9e8c; }
+input[type=range]::-moz-range-track { height: 2px; background: #6b9e8c; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -6px; border-radius: 50%; border: 0; background: var(--amber); }
+input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 0; background: var(--amber); }
+.gap { flex: 1 0 0; }
+.bare #top, .bare #panel { opacity: 0; visibility: hidden; }
+#sorry { display: none; position: fixed; inset: 0; margin: auto; width: min(36ch, 90%); height: max-content; }
+.unsupported #sorry { display: block; }
+.unsupported #panel, .unsupported #top p { display: none; }
+@media (max-width: 1100px) { .tools { flex-wrap: wrap; } }
+@media (max-width: 620px) {
+  .wide { display: none; }
+  .narrow { display: inline; }
+  #top p { font-size: 15px; flex-basis: 100%; }
+  #panel { font-size: 12px; gap: 5px; }
+  dl { gap: 4px 20px; }
+  dt { font-size: 11px; } dd { font-size: 13px; } #fringe { min-width: 0; }
+  button { padding: 0 9px; }
+  label { flex-basis: 40%; padding: 0 9px; column-gap: 6px; }
+  .gap { display: none; }
+  .tools > button { flex: 1 0 auto; }
+}
+@media (max-height: 520px) { #top p { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="A glowing wave packet passing through slits in a wall and forming interference fringes on a detector"></canvas>
+<header id="top">
+  <h1>Double slit</h1>
+  <p>One quantum particle, solved live from the Schrödinger equation. <span class="wide">Brightness is where it is likely to be found, colour is the phase of its wave, and each amber dot is one detection. Draw walls in its way, or launch your own. Figures are for an electron, taking one grid unit as a nanometre.</span><span class="narrow">Brightness is where it may be found, colour is its phase. Draw walls in its way.</span></p>
+</header>
+<p id="sorry">This needs WebGL 2 with float render targets, which this browser or device doesn't offer. A recent Chrome, Edge, Firefox or Safari should work.</p>
+<footer id="panel">
+  <div class="first">
+    <nav class="strip" aria-label="Experiments"><span id="scenes"></span></nav>
+    <dl>
+      <div><dt><span class="wide">Probability still </span>in the box</dt><dd id="prob">–</dd></div>
+      <div><dt><span class="wide">Reached the detector</span><span class="narrow">Detected</span></dt><dd id="reach">–</dd></div>
+      <div class="wide"><dt>Energy · wavelength</dt><dd id="energy">–</dd></div>
+      <div><dt>Fringes<span class="wide"> apart</span>: λL/d · measured</dt><dd id="fringe">–</dd></div>
+      <div class="wide"><dt>Running at</dt><dd id="speed">–</dd></div>
+    </dl>
+  </div>
+  <div class="strip tools">
+    <div class="group" role="group" aria-label="Pointer tool">
+      <button id="draw" title="D">Draw<span class="wide"> wall</span></button><button id="erase" title="E">Erase</button><button id="launch" title="L: drag to aim, longer is faster">Launch</button>
+    </div>
+    <label><span>Energy</span> <output id="kOut" for="k"></output><input id="k" type="range" min="0.35" max="0.85" step="0.01"></label>
+    <label><span><span class="wide">Slit separation</span><span class="narrow">Separation</span></span> <output id="dOut" for="d"></output><input id="d" type="range" min="24" max="120" step="2"></label>
+    <span class="gap"></span>
+    <button id="again" title="R"><span class="wide">Launch again</span><span class="narrow">Again</span></button>
+    <button id="pause" aria-pressed="false" title="Space">Pause</button>
+    <button id="clear" title="C">Clear<span class="wide"> walls</span></button>
+  </div>
+</footer>
+<script src="src/quantum.js"></script>
+<script src="src/shaders.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

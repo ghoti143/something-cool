@@ -15,6 +15,7 @@ Real-time graphics demos that run in the browser. Plain JavaScript: no libraries
 | [![Ink](demos/ink/docs/hero.jpg)](demos/ink/) | **[Ink](demos/ink/)**: Coloured ink in water, solved live on the GPU. Tap for drops, drag to pull them into marbled swirls. |
 | [![Murmuration](demos/murmuration/docs/hero.jpg)](demos/murmuration/) | **[Murmuration](demos/murmuration/)**: Thousands of simulated starlings fold and pour across a dusk sky. Your pointer is the falcon that splits them. |
 | [![Light study](demos/light-study/docs/hero.jpg)](demos/light-study/) | **[Light study](demos/light-study/)**: A path tracer in a shader: a still life of glass, brass and mirror that starts as grain and clears to a photograph. |
+| [![Double slit](demos/double-slit/docs/hero.jpg)](demos/double-slit/) | **[Double slit](demos/double-slit/)**: A quantum sandbox: a wave packet diffracts through slits you can redraw and builds an interference pattern. |
 
 ## Run
 
