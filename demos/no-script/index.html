@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clockwork orrery</title>
+<meta name="claude:search" content="A brass and walnut clockwork orrery built from HTML and CSS only, with no JavaScript, canvas or images. Six planets and five moons circle a lamp on geared arms; you change the camera angle, speed, pause it, point out a planet, or light the lamp to see real day, night and Moon phases. A warm, museum-style 3D model on a pale plaster background.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 3D clockwork orrery made with HTML and CSS only. No JavaScript.">
+<meta name="theme-color" content="#2a1c13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a1c13'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23d4aa52' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f0cf7a'/%3E%3Ccircle cx='24.7' cy='11' r='2.6' fill='%233d7cc0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/page.css">
+<link rel="stylesheet" href="src/scene.css">
+</head>
+<body>
+<!-- This file is written by tools/build.mjs. There is no JavaScript anywhere on the page:
+     every control is a radio button or checkbox, and the stylesheets read their state. -->
+<i id="bare" class="opt"></i><i id="still" class="opt"></i><i id="poster" class="opt"></i>
+<div class="app">
+  <div class="night"></div>
+
+  <main class="stage" role="img" aria-label="A model of the solar system: six planets on brass arms turning around a central lamp, above a walnut base with a calendar ring.">
+    <div class="lens">
+    <div class="w rig">
+      <div class="w turn">
+        <div class="floor-shadow"></div>
+        <div class="w unturn"><div class="base dk"></div><div class="side dk"></div></div>
+        <div class="top" style="--grooves:radial-gradient(circle closest-side, #0000 calc(16.071% - .06em), #d9b25c99 calc(16.071% - .03em) calc(16.071% + .03em), #0000 calc(16.071% + .06em)), radial-gradient(circle closest-side, #0000 calc(25% - .06em), #d9b25c99 calc(25% - .03em) calc(25% + .03em), #0000 calc(25% + .06em)), radial-gradient(circle closest-side, #0000 calc(35.714% - .06em), #d9b25c99 calc(35.714% - .03em) calc(35.714% + .03em), #0000 calc(35.714% + .06em)), radial-gradient(circle closest-side, #0000 calc(46.429% - .06em), #d9b25c99 calc(46.429% - .03em) calc(46.429% + .03em), #0000 calc(46.429% + .06em)), radial-gradient(circle closest-side, #0000 calc(65.179% - .06em), #d9b25c99 calc(65.179% - .03em) calc(65.179% + .03em), #0000 calc(65.179% + .06em)), radial-gradient(circle closest-side, #0000 calc(89.286% - .06em), #d9b25c99 calc(89.286% - .03em) calc(89.286% + .03em), #0000 calc(89.286% + .06em))"><div class="deck"></div><span class="mo" style="--a:-15deg">Jan</span><span class="mo" style="--a:-45deg">Feb</span><span class="mo" style="--a:-75deg">Mar</span><span class="mo" style="--a:-105deg">Apr</span><span class="mo" style="--a:-135deg">May</span><span class="mo" style="--a:-165deg">Jun</span><span class="mo" style="--a:-195deg">Jul</span><span class="mo" style="--a:-225deg">Aug</span><span class="mo" style="--a:-255deg">Sep</span><span class="mo" style="--a:-285deg">Oct</span><span class="mo" style="--a:-315deg">Nov</span><span class="mo" style="--a:-345deg">Dec</span></div>
+        <div class="dim"></div>
+        <div class="w gear" style="--x:0em;--y:0em;--d:6.25em;--T:30s;--t0:0s;--tooth:7.5deg;--root:91.6%"><div class="w spin l1"><div class="w spin l2"><div class="w spin l3"><div class="wheel wheel-year dk"></div></div></div></div></div>
+        <div class="w gear" style="--x:2.4105em;--y:-2.8727em;--d:1.75em;--T:7.5s;--t0:-0.1042s;--tooth:30deg;--root:70%"><div class="w spin cw l1"><div class="w spin cw l2"><div class="w spin cw l3"><div class="wheel wheel-a dk"></div></div></div></div></div>
+        <div class="w gear" style="--x:1.3681em;--y:3.7588em;--d:2.25em;--T:10s;--t0:-2.4653s;--tooth:22.5deg;--root:76.67%"><div class="w spin cw l1"><div class="w spin cw l2"><div class="w spin cw l3"><div class="wheel wheel-b dk"></div></div></div></div></div>
+        <div class="w gear" style="--x:-4.2338em;--y:-0.3704em;--d:2.75em;--T:12.5s;--t0:-0.9028s;--tooth:18deg;--root:80.91%"><div class="w spin cw l1"><div class="w spin cw l2"><div class="w spin cw l3"><div class="wheel wheel-c dk"></div></div></div></div></div>
+        <div class="w gear" style="--x:-6.818em;--y:0.5701em;--d:3.25em;--T:15s;--t0:-4.6181s;--tooth:15deg;--root:83.85%"><div class="w spin l1"><div class="w spin l2"><div class="w spin l3"><div class="wheel wheel-d dk"></div></div></div></div></div>
+        <div class="hub dk" style="--z:0.9em;--d:1.3em"></div>
+        <div class="hub dk" style="--z:1.3em;--d:1.46em"></div>
+        <div class="hub dk" style="--z:1.7em;--d:1.62em"></div>
+        <div class="hub dk" style="--z:2.1em;--d:1.78em"></div>
+        <div class="hub dk" style="--z:2.5em;--d:1.94em"></div>
+        <div class="hub dk" style="--z:2.9em;--d:2.1em"></div>
+        <div class="w unturn"><div class="column dk"></div><div class="stalk dk"></div></div>
+        <div class="w sun">
+          <div class="w unturn"><div class="w face">
+            <div class="halo"></div>
+            <div class="sunball"></div>
+          </div></div>
+        </div>
+        <div class="w body planet b-mercury" style="--T:7.2253s;--t0:-6.7195s;--r:3.6em;--R:0.5em;--c:#a39a8e;--sT:7.2253s;--st0:-6.7195s;--drop:2.1em">
+        <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+          <div class="arm dk"></div><div class="arm arm2 dk"></div>
+          <div class="cast"></div>
+          <div class="w out l1"><div class="w out l2"><div class="w out l3">
+            <div class="w unturn">
+              <div class="post dk"></div>
+              <div class="w face">
+                <div class="ball"><div class="w sec"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="shade"></div></div></div></div></div></div></div>
+                <div class="w tframe"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="term term-dark"></div><div class="term term-lit"></div></div></div></div></div></div>
+                <div class="gloss g-mercury"></div>
+                <div class="mark m-mercury"></div>
+                <div class="w tagpos"><span class="tag t-mercury">Mercury</span></div>
+              </div>
+            </div>
+          </div></div></div>
+        </div></div></div>
+        </div>
+        <div class="w body planet b-venus" style="--T:18.4556s;--t0:-5.7212s;--r:5.6em;--R:0.75em;--c:#ecd49e;--sT:18.4556s;--st0:-5.7212s;--drop:2.5em">
+        <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+          <div class="arm dk"></div><div class="arm arm2 dk"></div>
+          <div class="cast"></div>
+          <div class="w out l1"><div class="w out l2"><div class="w out l3">
+            <div class="w unturn">
+              <div class="post dk"></div>
+              <div class="w face">
+                <div class="ball"><div class="w sec"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="shade"></div></div></div></div></div></div></div>
+                <div class="w tframe"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="term term-dark"></div><div class="term term-lit"></div></div></div></div></div></div>
+                <div class="gloss g-venus"></div>
+                <div class="mark m-venus"></div>
+                <div class="w tagpos"><span class="tag t-venus">Venus</span></div>
+              </div>
+            </div>
+          </div></div></div>
+        </div></div></div>
+        </div>
+        <div class="w body planet b-earth" style="--T:30s;--t0:-17.4s;--r:8em;--R:0.8em;--c:#4a8fd6;--sT:30s;--st0:-17.4s;--drop:2.9em">
+        <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+          <div class="arm dk"></div><div class="arm arm2 dk"></div>
+          <div class="cast"></div>
+          <div class="pointer dk"></div>
+          <div class="w out l1"><div class="w out l2"><div class="w out l3">
+              <div class="w body moon b-moon" style="--T:2.244s;--t0:-0.8976s;--r:1.35em;--R:0.27em;--c:#dcd8cc">
+              <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+                <div class="arm"></div>
+                <div class="w out l1"><div class="w out l2"><div class="w out l3">
+                  <div class="w unturn">
+                    <div class="w face">
+                      <div class="ball"><div class="w sec"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="shade"></div></div></div></div></div></div></div>
+                      <div class="w tframe"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="term term-dark"></div><div class="term term-lit"></div></div></div></div></div></div>
+                      <div class="gloss g-moon"></div>
+                      <div class="mark m-moon"></div>
+                      <div class="w tagpos"><span class="tag t-moon">Moon</span></div>
+                    </div>
+                  </div>
+                </div></div></div>
+              </div></div></div>
+              </div>
+            <div class="w unturn">
+              <div class="post dk"></div>
+              <div class="w face">
+                <div class="ball"><div class="w sec"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="shade"></div></div></div></div></div></div></div>
+                <div class="w tframe"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="term term-dark"></div><div class="term term-lit"></div></div></div></div></div></div>
+                <div class="gloss g-earth"></div>
+                <div class="mark m-earth"></div>
+                <div class="w tagpos"><span class="tag t-earth">Earth</span></div>
+              </div>
+            </div>
+          </div></div></div>
+        </div></div></div>
+        </div>
+        <div class="w body planet b-mars" style="--T:56.4245s;--t0:-6.7709s;--r:10.4em;--R:0.6em;--c:#d2653a;--sT:56.4245s;--st0:-6.7709s;--drop:3.3em">
+        <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+          <div class="arm dk"></div><div class="arm arm2 dk"></div>
+          <div class="cast"></div>
+          <div class="w out l1"><div class="w out l2"><div class="w out l3">
+            <div class="w unturn">
+              <div class="post dk"></div>
+              <div class="w face">
+                <div class="ball"><div class="w sec"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="shade"></div></div></div></div></div></div></div>
+                <div class="w tframe"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="term term-dark"></div><div class="term term-lit"></div></div></div></div></div></div>
+                <div class="gloss g-mars"></div>
+                <div class="mark m-mars"></div>
+                <div class="w tagpos"><span class="tag t-mars">Mars</span></div>
+              </div>
+            </div>
+          </div></div></div>
+        </div></div></div>
+        </div>
+        <div class="w body planet b-jupiter" style="--T:355.8537s;--t0:-249.0976s;--r:14.6em;--R:1.65em;--c:#ecc9a0;--sT:355.8537s;--st0:-249.0976s;--drop:3.7em">
+        <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+          <div class="arm dk"></div><div class="arm arm2 dk"></div>
+          <div class="cast"></div>
+          <div class="w out l1"><div class="w out l2"><div class="w out l3">
+              <div class="w body moon b-io" style="--T:2.5s;--t0:-0.25s;--r:1.95em;--R:0.13em;--c:#e9d26a">
+              <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+                <div class="w out l1"><div class="w out l2"><div class="w out l3">
+                  <div class="w unturn">
+                    <div class="w face">
+                      <div class="ball"></div>
+                      <div class="gloss g-io"></div>
+                    </div>
+                  </div>
+                </div></div></div>
+              </div></div></div>
+              </div>
+              <div class="w body moon b-europa" style="--T:5.0182s;--t0:-2.76s;--r:2.2em;--R:0.12em;--c:#e8e2d2">
+              <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+                <div class="w out l1"><div class="w out l2"><div class="w out l3">
+                  <div class="w unturn">
+                    <div class="w face">
+                      <div class="ball"></div>
+                      <div class="gloss g-europa"></div>
+                    </div>
+                  </div>
+                </div></div></div>
+              </div></div></div>
+              </div>
+              <div class="w body moon b-ganymede" style="--T:10.1102s;--t0:-8.0882s;--r:2.5em;--R:0.15em;--c:#b9a48c">
+              <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+                <div class="w out l1"><div class="w out l2"><div class="w out l3">
+                  <div class="w unturn">
+                    <div class="w face">
+                      <div class="ball"></div>
+                      <div class="gloss g-ganymede"></div>
+                    </div>
+                  </div>
+                </div></div></div>
+              </div></div></div>
+              </div>
+              <div class="w body moon b-callisto" style="--T:23.5835s;--t0:-7.0751s;--r:2.8em;--R:0.14em;--c:#8d8478">
+              <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+                <div class="w out l1"><div class="w out l2"><div class="w out l3">
+                  <div class="w unturn">
+                    <div class="w face">
+                      <div class="ball"></div>
+                      <div class="gloss g-callisto"></div>
+                    </div>
+                  </div>
+                </div></div></div>
+              </div></div></div>
+              </div>
+            <div class="w unturn">
+              <div class="post dk"></div>
+              <div class="w face">
+                <div class="ball"><div class="w sec"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="shade"></div></div></div></div></div></div></div>
+                <div class="w tframe"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="term term-dark"></div><div class="term term-lit"></div></div></div></div></div></div>
+                <div class="gloss g-jupiter"></div>
+                <div class="mark m-jupiter"></div>
+                <div class="w tagpos"><span class="tag t-jupiter">Jupiter</span></div>
+              </div>
+            </div>
+          </div></div></div>
+        </div></div></div>
+        </div>
+        <div class="w body planet b-saturn" style="--T:883.6997s;--t0:-777.6557s;--r:20em;--R:1.35em;--c:#e8d29c;--sT:883.6997s;--st0:-777.6557s;--drop:4.1em">
+        <div class="w spin l1"><div class="w spin l2"><div class="w spin l3">
+          <div class="arm dk"></div><div class="arm arm2 dk"></div>
+          <div class="cast"></div>
+          <div class="w out l1"><div class="w out l2"><div class="w out l3">
+              <div class="ring"></div>
+            <div class="w unturn">
+              <div class="post dk"></div>
+              <div class="w face">
+                <div class="ball"><div class="w sec"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="shade"></div></div></div></div></div></div></div>
+                <div class="w tframe"><div class="w re-turn"><div class="w re l1"><div class="w re l2"><div class="w re l3"><div class="term term-dark"></div><div class="term term-lit"></div></div></div></div></div></div>
+                <div class="gloss g-saturn"></div>
+                <div class="mark m-saturn"></div>
+                <div class="w tagpos"><span class="tag t-saturn">Saturn</span></div>
+              </div>
+            </div>
+          </div></div></div>
+        </div></div></div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <figure class="dialbox dial-left">
+    <div class="dial dial-month"><span style="--a:15deg">J</span><span style="--a:45deg">F</span><span style="--a:75deg">M</span><span style="--a:105deg">A</span><span style="--a:135deg">M</span><span style="--a:165deg">J</span><span style="--a:195deg">J</span><span style="--a:225deg">A</span><span style="--a:255deg">S</span><span style="--a:285deg">O</span><span style="--a:315deg">N</span><span style="--a:345deg">D</span><div class="w centre" style="--T:30s;--t0:-17.4s"><div class="w spin cw l1"><div class="w spin cw l2"><div class="w spin cw l3"><i class="hand"></i></div></div></div></div></div>
+    <figcaption>Month on Earth</figcaption>
+  </figure>
+  <figure class="dialbox dial-right">
+    <div class="dial dial-years"><span style="--a:0deg">0</span><span style="--a:36deg">1</span><span style="--a:72deg">2</span><span style="--a:108deg">3</span><span style="--a:144deg">4</span><span style="--a:180deg">5</span><span style="--a:216deg">6</span><span style="--a:252deg">7</span><span style="--a:288deg">8</span><span style="--a:324deg">9</span><div class="w centre" style="--T:300s;--t0:0s"><div class="w spin cw l1"><div class="w spin cw l2"><div class="w spin cw l3"><i class="hand"></i></div></div></div></div></div>
+    <figcaption>Years gone by</figcaption>
+  </figure>
+
+  <aside class="panel">
+    <header>
+      <h1>Clockwork orrery</h1>
+      <p>The solar system out to Saturn, built and driven by HTML and CSS alone. This page has no JavaScript at all; every control is a radio button or a checkbox.</p>
+    </header>
+
+    <fieldset>
+      <legend>View</legend>
+      <div class="row"><input class="ctl" type="radio" name="view" id="view-desk" checked><label for="view-desk">Angled</label><input class="ctl" type="radio" name="view" id="view-over"><label for="view-over">Overhead</label><input class="ctl" type="radio" name="view" id="view-eye"><label for="view-eye">Eye level</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Speed</legend>
+      <div class="row"><input class="ctl" type="radio" name="speed" id="speed-1" checked><label for="speed-1">1×</label><input class="ctl" type="radio" name="speed" id="speed-2"><label for="speed-2">2×</label><input class="ctl" type="radio" name="speed" id="speed-5"><label for="speed-5">5×</label><input class="ctl rm-only" type="checkbox" id="motion"><label for="motion" class="rm-only">Play</label><input class="ctl" type="checkbox" id="pause"><label for="pause">Pause</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Room</legend>
+      <div class="row"><input class="ctl" type="checkbox" id="lamp"><label for="lamp">Light the lamp</label><input class="ctl" type="checkbox" id="hold"><label for="hold">Hold turntable</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Point out</legend>
+      <div class="row"><input class="ctl" type="radio" name="pick" id="pick-none" checked><label for="pick-none">Nothing</label><input class="ctl" type="radio" name="pick" id="pick-mercury"><label for="pick-mercury">Mercury</label><input class="ctl" type="radio" name="pick" id="pick-venus"><label for="pick-venus">Venus</label><input class="ctl" type="radio" name="pick" id="pick-earth"><label for="pick-earth">Earth</label><input class="ctl" type="radio" name="pick" id="pick-mars"><label for="pick-mars">Mars</label><input class="ctl" type="radio" name="pick" id="pick-jupiter"><label for="pick-jupiter">Jupiter</label><input class="ctl" type="radio" name="pick" id="pick-saturn"><label for="pick-saturn">Saturn</label><input class="ctl" type="radio" name="pick" id="pick-moon"><label for="pick-moon">Moon</label></div>
+      <p class="fact f-none">Pick a name to find it on the model. Hovering over a ball shows its name too.</p>
+      <p class="fact f-mercury">Mercury goes round the Sun in 88 days, at 0.39 of Earth’s distance.</p>
+      <p class="fact f-venus">Venus takes 225 days, at 0.72 of Earth’s distance.</p>
+      <p class="fact f-earth">Earth takes 365¼ days. The long pointer under its arm shows the month on the rim.</p>
+      <p class="fact f-mars">Mars takes 687 days, at 1.52 times Earth’s distance.</p>
+      <p class="fact f-jupiter">Jupiter takes 11.9 years. Its four large moons are Io, Europa, Ganymede and Callisto.</p>
+      <p class="fact f-saturn">Saturn takes 29.5 years. Its rings stay tilted the same way all the way round.</p>
+      <p class="fact f-moon">The Moon circles Earth every 27.3 days. Light the lamp to see its phases.</p>
+    </fieldset>
+
+    <p class="note">Sizes and distances are squeezed to fit; the periods are real. At 1× a year lasts 30 seconds.</p>
+  </aside>
+</div>
+</body>
+</html>

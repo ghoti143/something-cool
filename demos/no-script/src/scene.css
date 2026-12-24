@@ -1,0 +1,230 @@
+/* The orrery itself. Everything here is a <div>, a gradient and a transform.
+   Lengths are in em: .lens sets the font size from the size of the stage, so the whole
+   model scales with one number. Only `transform` and `opacity` are ever animated. */
+
+/* ---- state: the controls only flip these custom properties ------------------------------ */
+
+.app {
+  --tilt: 58deg;        /* camera tilt: 0 looks straight down */
+  --sec: 1.8871;        /* 1 / cos(tilt), used by the day-and-night trick below */
+  --lift: -2.4em;       /* keeps the model centred as it tilts */
+  --push: 0em;          /* moves the model away from the camera so the plan view fits */
+  --l1: running;        /* the three speed layers: see "speed" below */
+  --l2: paused;
+  --l3: paused;
+  --tt: running;        /* the turntable */
+  --lamp: 0;            /* 0 = daylight, 1 = lamp lit */
+  --swing: 1.4s cubic-bezier(.6, 0, .2, 1);
+}
+.app:has(#view-over:checked) { --tilt: 0deg;  --sec: 1;      --lift: 0em; --push: -15em; }
+.app:has(#view-eye:checked)  { --tilt: 78deg; --sec: 4.8097; --lift: -1.9em; }
+.app:has(#speed-2:checked)   { --l2: running; }
+.app:has(#speed-5:checked)   { --l2: running; --l3: running; }
+.app:has(#pause:checked)     { --l1: paused; --l2: paused; --l3: paused; }
+.app:has(#hold:checked)      { --tt: paused; }
+.app:has(#lamp:checked)      { --lamp: 1; }
+#still:target ~ .app, #poster:target ~ .app { --l1: paused; --l2: paused; --l3: paused; --tt: paused; }
+
+/* ---- the camera ---------------------------------------------------------------------------- */
+
+.stage { position: relative; overflow: hidden; container-type: size; }
+.lens { position: absolute; inset: 0; font-size: min(100cqw / 47, 100cqh / 40); perspective: 85em; }
+
+/* .w is a wrapper: a zero-sized point that only carries a transform down to its children. */
+.w { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; }
+
+.rig { left: 50%; top: 50%; transform: translateY(var(--lift)) translateZ(var(--push)) rotateX(var(--tilt)); transition: transform var(--swing); }
+.turn, .re-turn { animation: turn 170s linear infinite; animation-delay: -8s; animation-play-state: var(--tt); }
+/* Undo the turntable, then the tilt: whatever sits inside .face looks straight at the camera. */
+.unturn { animation: turn 170s linear infinite reverse; animation-delay: -8s; animation-play-state: var(--tt); }
+.face { transform: rotateX(calc(-1 * var(--tilt))); transition: transform var(--swing); }
+
+@keyframes turn { to { transform: rotateZ(360deg); } }
+@keyframes ccw  { to { transform: rotateZ(-360deg); } }
+@keyframes cw   { to { transform: rotateZ(360deg); } }
+@keyframes out  { from { transform: translateX(var(--r)) rotateZ(0deg); } to { transform: translateX(var(--r)) rotateZ(360deg); } }
+@keyframes pulse { from { transform: translateZ(calc(var(--R) * .3)) scale(.92); opacity: 1; } to { transform: translateZ(calc(var(--R) * .3)) scale(1.25); opacity: .35; } }
+
+/* ---- speed ---------------------------------------------------------------------------------
+   Changing animation-duration on a running animation makes it jump. So every orbit is three
+   rotations nested inside each other: layer 1 turns at the true rate, layer 2 adds the same
+   again, layer 3 adds three times as much. The speed buttons only pause or resume layers,
+   which never jumps. 1x = layer 1, 2x = layers 1 + 2, 5x = all three. */
+
+.spin { animation: ccw var(--T) linear infinite; }           /* carries a planet round */
+.spin.cw { animation-name: cw; }
+.out  { animation: cw var(--T) linear infinite; }            /* turns it back to face the same way */
+.out.l1 { animation-name: out; transform: translateX(var(--r)); }
+.re   { animation: ccw var(--sT) linear infinite; }          /* the Sun's direction, rebuilt inside .face */
+.l1 { animation-delay: var(--t0); animation-play-state: var(--l1); }
+.l2 { animation-play-state: var(--l2); }
+.l3 { animation-duration: calc(var(--T) / 3); animation-play-state: var(--l3); }
+.re.l1 { animation-delay: var(--st0); }
+.re.l3 { animation-duration: calc(var(--sT) / 3); }
+
+/* ---- lamp-light: dark copies that fade in over things ------------------------------------- */
+
+.dk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #0b0705; opacity: calc(var(--lamp) * var(--dk, .62)); transition: opacity 1.2s; }
+
+/* ---- the plinth ---------------------------------------------------------------------------- */
+
+.floor-shadow, .base, .top, .dim, .hub, .wheel, .cast, .ring { position: absolute; border-radius: 50%; }
+
+.floor-shadow { width: 56em; height: 56em; margin: -28em; transform: translateZ(-2.25em);
+  background: radial-gradient(closest-side, #1b120a99 70%, #1b120a40 84%, #1b120a00 100%); }
+/* A cylinder from three flat pieces: a disc on top, a disc underneath, and one upright
+   rectangle through the middle that always faces the camera. */
+.base { width: 44.8em; height: 44.8em; margin: -22.4em; transform: translateZ(-2.2em); }
+.side { position: absolute; left: -22.4em; top: 0; width: 44.8em; height: 2.2em; transform-origin: 50% 0; transform: translateZ(-.05em) rotateX(-90deg); }
+.base, .side { --dk: .8; background: linear-gradient(90deg, #1c110a, #4b2f1c 22%, #7a5231 46%, #4b2f1c 72%, #170e08); }
+
+.top { width: 44.8em; height: 44.8em; margin: -22.4em; overflow: hidden; color: #2a1c13;
+  box-shadow: inset 0 0 0 .16em #b98f3e;
+  background:
+    repeating-conic-gradient(from 89.8deg, #2a1c13 0 .4deg, #0000 0 30deg),
+    repeating-conic-gradient(from 89.9deg, #2a1c1399 0 .2deg, #0000 0 10deg),
+    radial-gradient(closest-side, #efe3c6 96%, #d8c8a2); }
+.deck { position: absolute; inset: 1.9em; border-radius: 50%; box-shadow: 0 0 0 .12em #b98f3e, inset 0 0 3em #0008;
+  background:
+    var(--grooves),
+    radial-gradient(closest-side, #0000 30%, #0003 31%, #0000 32%),
+    repeating-radial-gradient(circle, #0000 0 .5em, #0000000f .55em .7em, #0000 .8em 1.3em),
+    conic-gradient(from 20deg, #55361f, #3d2515 14%, #5c3b22 31%, #432a18 48%, #5a3a21 66%, #3b2414 83%, #55361f); }
+.mo { position: absolute; left: 50%; top: 50%; width: 4em; height: 1em; margin: -.5em 0 0 -2em; text-align: center;
+  font: 600 1em/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  transform: rotate(var(--a)) translateX(21.45em) rotate(-90deg); }
+/* Lamp-light on the table: a warm pool in the middle, darkness at the rim. */
+.dim { width: 44.8em; height: 44.8em; margin: -22.4em; transform: translateZ(.04em); opacity: var(--lamp); transition: opacity 1.2s;
+  background: radial-gradient(closest-side, #ffb85a47 0, #5b320e33 32%, #0a06049e 64%, #070403cf 100%); }
+
+/* ---- gears ---------------------------------------------------------------------------------
+   A gear is one disc. Its outline is a mask made of two gradients: a solid circle up to the
+   root of the teeth, plus a repeating conic gradient for the teeth themselves. */
+
+.gear { transform: translate3d(var(--x), var(--y), .55em); }
+.wheel { width: var(--d); height: var(--d); margin: calc(var(--d) / -2);
+  --shape: radial-gradient(closest-side, #000 var(--root), #0000 calc(var(--root) + .5%)),
+           repeating-conic-gradient(from calc(var(--tooth) * -.23), #000 0 calc(var(--tooth) * .46), #0000 0 var(--tooth));
+  -webkit-mask: var(--shape); mask: var(--shape);
+  background:
+    radial-gradient(closest-side, #5a3f14 0 7%, #f3dfa6 8% 13%, #b58a35 14% 20%, #0000 21%),
+    radial-gradient(closest-side, #0000 calc(var(--root) - 16%), #d9b25c calc(var(--root) - 15%)),
+    repeating-conic-gradient(from -7deg, #c9a047 0 14deg, #20130ad9 0 72deg),
+    #c9a047; }
+.wheel-year { background:
+    radial-gradient(closest-side, #0000 calc(var(--root) - 11%), #e0bb66 calc(var(--root) - 10%)),
+    radial-gradient(closest-side, #c9a047 0 34%, #0000 35%),
+    repeating-conic-gradient(from -5deg, #c9a047 0 10deg, #20130ad9 0 60deg),
+    #c9a047; }
+
+/* ---- the column and the lamp --------------------------------------------------------------- */
+
+.hub { width: var(--d); height: var(--d); margin: calc(var(--d) / -2); transform: translateZ(var(--z));
+  background: radial-gradient(closest-side, #f6e6b4, #c9a047 60%, #7d5c22); }
+.column, .stalk { position: absolute; top: 0; transform-origin: 50% 0;
+  background: linear-gradient(90deg, #6f5120, #f3dfa6 38%, #d4aa52 55%, #6a4c1c); }
+.column { left: -.5em; width: 1em; height: 3.1em; transform: translateZ(3.1em) rotateX(-90deg); }
+.stalk  { left: -.17em; width: .34em; height: .6em; transform: translateZ(3.7em) rotateX(-90deg); }
+
+.sun { transform: translateZ(5em); }
+.sunball { position: absolute; width: 3.4em; height: 3.4em; margin: -1.7em; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #fff6cf, #e6bd5e 38%, #9a7128 82%, #6a4a18); }
+.sunball::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: var(--lamp); transition: opacity 1.2s;
+  background: radial-gradient(circle, #fffdf0 30%, #ffe9a8 62%, #ffc95e); }
+.halo { position: absolute; width: 9.6em; height: 9.6em; margin: -4.8em; transform: translateZ(-.3em); border-radius: 50%; opacity: var(--lamp); transition: opacity 1.2s; pointer-events: none;
+  background: radial-gradient(closest-side, #ffe2a0 0 34%, #ffc46a80 50%, #ffab4a2e 72%, #ff9a3a00 100%); }
+
+/* ---- planets and moons --------------------------------------------------------------------- */
+
+.body { transform: translateZ(5em); }
+.moon { transform: none; }
+
+/* An arm is two flat ribbons crossed like an X, so it has some width from every direction. */
+.arm { position: absolute; left: 0; top: -.15em; width: var(--r); height: .3em; --dk: .7;
+  transform: translateZ(calc(-1 * var(--drop))) rotateX(45deg);
+  background: linear-gradient(#f3dfa6, #c9a047 45%, #7d5c22); }
+.arm2 { transform: translateZ(calc(-1 * var(--drop))) rotateX(-45deg); }
+.moon .arm { top: -.05em; height: .1em; transform: rotateX(40deg); background: #b58a35; }
+.pointer { position: absolute; left: 1em; top: -.05em; width: 20.3em; height: .1em; transform: translateZ(-4.75em); background: linear-gradient(90deg, #7d5c22, #f3dfa6); }
+.post { position: absolute; left: -.09em; top: 0; width: .18em; height: var(--drop); transform-origin: 50% 0; transform: rotateX(-90deg); --dk: .7;
+  background: linear-gradient(90deg, #7d5c22, #f3dfa6 45%, #9a7128); }
+.cast { width: calc(var(--R) * 3); height: calc(var(--R) * 3); margin: calc(var(--R) * -1.5);
+  transform: translateX(var(--r)) translateZ(-4.93em); opacity: calc(1 - var(--lamp)); transition: opacity 1.2s;
+  background: radial-gradient(closest-side, #0000007a, #00000038 55%, #0000); }
+
+/* The ball: a flat disc that faces the camera, in the planet's sunlit colour. */
+.ball, .gloss, .term, .mark { position: absolute; width: calc(var(--R) * 2); height: calc(var(--R) * 2); margin: calc(var(--R) * -1); border-radius: 50%; }
+.ball { background: var(--c); overflow: hidden; }
+/* .ball is the positioning box for its children, so step back to its centre first. */
+.ball > .sec { left: 50%; top: 50%; }
+
+/* ---- real phases ---------------------------------------------------------------------------
+   The unlit part of a ball is the union of two exact shapes, and neither needs trigonometry.
+
+   1. .shade is a half-plane. Rotated by the planet's own orbit angle and then stretched
+      vertically by 1/cos(tilt), its straight edge lands exactly across the line where day
+      meets night as seen from the camera. .ball clips it to a circle.
+   2. .term is a real disc standing in the plane that separates day from night (it faces the
+      Sun). Its far side is dark and its near side is the planet's colour. Where it crosses the
+      ball's own disc the browser splits the two planes, so only the half in front shows:
+      it adds a dark bulge when the Sun is behind the planet and covers part of the shade
+      when the Sun is behind you. That is the curved edge of a crescent or a gibbous moon.
+
+   .tframe squashes the disc to a quarter of its depth so that .gloss can sit in front of it,
+   and nudges it a hair towards the camera so the two shapes overlap instead of leaving a seam.
+   Surface detail in .gloss only ever darkens, so it disappears on the night side. */
+
+.sec { transform: scaleY(var(--sec)); transition: transform var(--swing); }
+.shade { position: absolute; left: 0; top: calc(var(--R) * -1.1); width: calc(var(--R) * 1.1); height: calc(var(--R) * 2.2); background: #0c0806; opacity: var(--lamp); transition: opacity 1.2s; }
+.tframe { transform: translateZ(calc(var(--R) * .012)) scaleZ(.25) rotateX(var(--tilt)); transition: transform var(--swing); }
+.term { backface-visibility: hidden; inset: auto; width: calc(var(--R) * 2 - .8px); height: calc(var(--R) * 2 - .8px); margin: calc(var(--R) * -1 + .4px); }
+.term-dark { transform: rotateY(90deg); background: #0c0806; opacity: var(--lamp); transition: opacity 1.2s; }
+.term-lit { transform: rotateY(-90deg); background: var(--c); }
+
+/* Shading and surface detail go on one more disc just in front, so they cover both pieces. */
+.gloss { transform: translateZ(calc(var(--R) * .27));
+  background: var(--tex, linear-gradient(#0000, #0000)), radial-gradient(circle, #0000 52%, #0000004d 86%, #00000085 100%); }
+.gloss::after { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: calc(1 - var(--lamp) * .85); transition: opacity 1.2s;
+  background: radial-gradient(circle at 34% 28%, #ffffff8c 0, #fff0 34%); }
+/* By lamp-light a dark rim hides the sliver of day colour that antialiasing leaves on the night limb. */
+/* (Only balls with phases have a .tframe.) */
+.tframe ~ .gloss::before { content: ""; position: absolute; inset: 0; border-radius: 50%; opacity: var(--lamp); transition: opacity 1.2s;
+  background: radial-gradient(circle closest-side, #0000 calc(100% - 1.6px), #0c0806 calc(100% - .5px)); }
+.g-mercury { --tex: radial-gradient(circle at 62% 40%, #0000002e 0 12%, #0000 13%), radial-gradient(circle at 34% 66%, #0000002e 0 9%, #0000 10%); }
+.g-venus   { --tex: linear-gradient(168deg, #0000 18%, #2a1a0438 32%, #0000 46%, #2a1a044d 64%, #0000 80%); }
+.g-earth   { --tex: radial-gradient(ellipse at 36% 40%, #0a3d1ebf 0 17%, #0000 19%), radial-gradient(ellipse at 52% 30%, #0a3d1ebf 0 9%, #0000 11%), radial-gradient(ellipse at 68% 66%, #0a3d1ebf 0 13%, #0000 15%); }
+.g-mars    { --tex: radial-gradient(ellipse at 56% 58%, #4a14058c 0 20%, #0000 32%), radial-gradient(ellipse at 30% 30%, #4a140559 0 10%, #0000 18%); }
+.g-jupiter { --tex: radial-gradient(ellipse at 66% 63%, #7a1d05b3 0 7%, #0000 9%), linear-gradient(174deg, #0000 12%, #2a120470 18% 26%, #0000 30% 38%, #2a120459 43% 50%, #0000 54% 60%, #2a120470 64% 72%, #0000 80%); }
+.g-saturn  { --tex: linear-gradient(174deg, #0000 20%, #2a1a0447 30% 38%, #0000 44% 52%, #2a1a0447 60% 68%, #0000 80%); }
+.g-moon    { --tex: radial-gradient(circle at 40% 36%, #00000029 0 16%, #0000 18%), radial-gradient(circle at 64% 62%, #00000024 0 12%, #0000 14%); }
+
+/* Saturn's rings keep one orientation in space, as the real ones do. They pass through the
+   ball's disc, and the browser's plane splitting puts the far half behind it. */
+.ring { width: 4.8em; height: 4.8em; margin: -2.4em; transform: rotateX(24deg) rotateY(-10deg);
+  background: radial-gradient(closest-side, #0000 63%, #a8936099 64%, #d9c79a 68% 79%, #5b4a2a 80% 82%, #cdb98a 83% 93%, #cdb98a66 96%, #0000 97%); }
+
+/* ---- pointing things out ------------------------------------------------------------------- */
+
+.mark { inset: auto; width: calc(var(--R) * 2 + 1.4em); height: calc(var(--R) * 2 + 1.4em); margin: calc(var(--R) * -1 - .7em);
+  border: .14em solid #b5391f; opacity: 0; transform: translateZ(calc(var(--R) * .3)); pointer-events: none; }
+.tagpos { transform: translateY(calc(var(--R) * -1 - .9em)) translateZ(1em); }
+.tag { position: absolute; transform: translate(-50%, -100%); white-space: nowrap; padding: .25em .6em; border-radius: .3em;
+  font: 600 max(12px, 1em)/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  background: #2a1c13; color: #f4ead6; box-shadow: 0 0 0 1px #d4aa5299; opacity: 0; transition: opacity .25s; pointer-events: none; }
+.face:hover > .tagpos > .tag { opacity: 1; }
+.app:has(#pick-mercury:checked) .t-mercury, .app:has(#pick-venus:checked) .t-venus, .app:has(#pick-earth:checked) .t-earth,
+.app:has(#pick-mars:checked) .t-mars, .app:has(#pick-jupiter:checked) .t-jupiter, .app:has(#pick-saturn:checked) .t-saturn,
+.app:has(#pick-moon:checked) .t-moon { opacity: 1; }
+.app:has(#pick-mercury:checked) .m-mercury, .app:has(#pick-venus:checked) .m-venus, .app:has(#pick-earth:checked) .m-earth,
+.app:has(#pick-mars:checked) .m-mars, .app:has(#pick-jupiter:checked) .m-jupiter, .app:has(#pick-saturn:checked) .m-saturn,
+.app:has(#pick-moon:checked) .m-moon { opacity: 1; animation: pulse 1.1s ease-in-out infinite alternate; }
+.app:has(#lamp:checked) .mark { border-color: #ffb45e; }
+
+/* ---- reduced motion ------------------------------------------------------------------------
+   Nothing moves until "Play" is ticked, and view changes cut instead of swinging. */
+
+@media (prefers-reduced-motion: reduce) {
+  .app:not(:has(#motion:checked)) { --l1: paused; --l2: paused; --l3: paused; --tt: paused; }
+  .app { --swing: 0s; }
+  .app .mark { animation: none !important; }
+}

@@ -1,0 +1,80 @@
+/* Page layout and the control panel. The 3D model is in scene.css. */
+
+:root { color-scheme: dark; --ink: #f3e8d2; --soft: #cdbd9f; --brass: #d9b25c; --walnut: #2a1c13; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #e9dfca; color: var(--ink); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.app { position: relative; height: 100%; display: grid; grid-template-columns: minmax(300px, 392px) minmax(0, 1fr); grid-template-areas: "panel stage";
+  background: radial-gradient(120% 90% at 62% 38%, #f6efdf, #e6dbc3 55%, #cdbf9f); }
+/* Night is a dark sheet that fades in over the wall, never a change of background colour. */
+.night { position: absolute; inset: 0; opacity: var(--lamp); transition: opacity 1.2s; pointer-events: none;
+  background: radial-gradient(90% 75% at 62% 45%, #2d1c0e, #120b06 55%, #050302); }
+.stage { grid-area: stage; z-index: 0; }
+
+.panel { grid-area: panel; position: relative; overflow-y: auto; padding: clamp(16px, 2vw, 22px) clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 12px;
+  background: linear-gradient(175deg, #36251a, var(--walnut) 40%, #1f140d); border-right: 2px solid #b98f3e; box-shadow: 6px 0 30px #0000004d; }
+h1 { margin: 0; font: 600 clamp(30px, 3.4vw, 36px)/1.05 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: -.01em; color: #f7edd6; }
+header p { margin: 8px 0 0; color: var(--soft); }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 5px; font: italic 600 16px/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: var(--brass); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.note, .fact { margin: 8px 0 0; font-size: 14px; color: var(--soft); }
+
+/* The inputs stay in the page (and in the tab order) but are drawn as their labels. */
+.ctl { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px; border: 1px solid #d9b25c66; border-radius: 9px;
+  background: #1a110b; color: var(--ink); font-weight: 500; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+label:hover { border-color: var(--brass); }
+.ctl:checked + label { background: var(--brass); border-color: var(--brass); color: #20140c; }
+.ctl:focus-visible + label { outline: 2px solid #fff; outline-offset: 2px; }
+/* Checkboxes get a small lamp that lights when they are on. */
+.ctl[type=checkbox] + label::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1px solid #d9b25c; }
+.ctl[type=checkbox]:checked + label::before { background: #20140c; border-color: #20140c; }
+.rm-only { display: none; }
+
+.fact { display: none; min-height: 2.9em; }
+.app:has(#pick-none:checked) .f-none, .app:has(#pick-mercury:checked) .f-mercury, .app:has(#pick-venus:checked) .f-venus,
+.app:has(#pick-earth:checked) .f-earth, .app:has(#pick-mars:checked) .f-mars, .app:has(#pick-jupiter:checked) .f-jupiter,
+.app:has(#pick-saturn:checked) .f-saturn, .app:has(#pick-moon:checked) .f-moon { display: block; }
+
+/* Two live readouts in the corners of the stage. Their hands are driven by the same layered
+   rotations as the planets, so they pause and speed up with the model. */
+.dialbox { grid-area: stage; z-index: 1; align-self: end; margin: 0 clamp(10px, 2vw, 22px) clamp(10px, 2vw, 22px); display: flex; flex-direction: column; align-items: center; gap: 7px; pointer-events: none; }
+.dial-left { justify-self: start; }
+.dial-right { justify-self: end; }
+figcaption { padding: 3px 9px; border-radius: 6px; background: #2a1c13d9; color: var(--ink); font-size: 13px; white-space: nowrap; }
+.dial { --d: clamp(58px, 9.5vmin, 84px); position: relative; flex: none; width: var(--d); height: var(--d); border-radius: 50%; color: #2a1c13; font: 600 11px/1 system-ui, sans-serif;
+  background: radial-gradient(closest-side, #b98f3e 0 5%, #f4ead6 6% 88%, #b98f3e 90%); box-shadow: 0 2px 10px #0006; }
+.dial > span { position: absolute; left: 50%; top: 50%; width: 14px; height: 12px; margin: -6px 0 0 -7px; text-align: center;
+  transform: rotate(var(--a)) translateY(calc(var(--d) * -.345)) rotate(calc(-1 * var(--a))); }
+.dial > .centre { left: 50%; top: 50%; }
+.hand { position: absolute; left: -1.5px; bottom: -5px; width: 3px; height: calc(var(--d) * .32); border-radius: 2px; background: #b5391f; }
+
+.opt { display: none; }
+#bare:target ~ .app, #poster:target ~ .app { grid-template-columns: 0 1fr; }
+#bare:target ~ .app :is(.panel, .dialbox), #poster:target ~ .app :is(.panel, .dialbox) { display: none; }
+
+/* Narrow screens: the model on top, the controls scrolling underneath. */
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr 1fr; grid-template-rows: min(100vw, 54%) auto minmax(0, 1fr); grid-template-areas: "stage stage" "left right" "panel panel"; }
+  .panel { border-right: 0; padding: 16px; gap: 14px; }
+  /* The readouts move out of the picture into a strip of their own. */
+  .dialbox { flex-direction: row; gap: 10px; margin: 0; padding: 8px 16px; align-self: stretch; justify-self: stretch; background: #36251a; border-top: 2px solid #b98f3e; border-bottom: 1px solid #d9b25c40; }
+  .dial-left { grid-area: left; }
+  .dial-right { grid-area: right; }
+  .dial { --d: 58px; }
+  figcaption { padding: 0; background: none; font-size: 14px; white-space: normal; }
+  .night { background: radial-gradient(90% 60% at 50% 28%, #2d1c0e, #120b06 55%, #050302); }
+  #bare:target ~ .app, #poster:target ~ .app { grid-template-columns: 1fr; grid-template-rows: 1fr; grid-template-areas: "stage"; }
+}
+@media (min-width: 560px) and (max-width: 860px) {
+  .panel { display: grid; grid-template-columns: 1fr 1fr; align-content: start; column-gap: 24px; }
+  .panel > header, .panel > :last-child, .panel > :nth-last-child(2) { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  label.rm-only { display: inline-flex; }
+  #pause, #pause + label { display: none; }   /* Play replaces Pause */
+  .night { transition: none; }
+}
