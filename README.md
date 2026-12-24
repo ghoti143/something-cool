@@ -31,6 +31,7 @@ A monorepo of things built to show off. Some run in the browser, some never touc
 | --- | --- |
 | [![Hashlife](cli/hashlife/docs/hero.jpg)](cli/hashlife/) | **[Hashlife](cli/hashlife/)**: Conway's Game of Life that skips through time: a glider gun at generation 10^15 in milliseconds, exact. |
 | [![Plotter](cli/plotter/docs/hero.jpg)](cli/plotter/) | **[Plotter](cli/plotter/)**: Generative line art for pen plotters: six seeded drawings as pure pen strokes, optimised for pen travel. |
+| [![Boot sector](cli/bootsector/docs/hero.jpg)](cli/bootsector/) | **[Boot sector](cli/bootsector/)**: Four graphics demos that each fit in a PC's 512-byte boot sector and run with no operating system. |
 <!-- cli-table -->
 
 ## Run

@@ -1,0 +1,5 @@
+# everything `make` produces; the ready-made copies live in docs/images/
+build/
+__pycache__/
+*.pyc
+*.lst
