@@ -1,0 +1,131 @@
+# Rebuilds the WebAssembly, runs every project's tests, opens every page in three
+# browser engines, and, on main, publishes the site if all of that passes.
+name: Test and publish
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  # A newer push replaces an older run, but never one that may be publishing.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  # The .wasm files in the repository let a fresh clone work without compilers.
+  # Tests and the published site use these ones, which always match the source.
+  wasm:
+    name: Build WebAssembly
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup target add wasm32-wasip1 wasm32-unknown-unknown
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq clang-18 lld-18 wasi-libc libclang-rt-18-dev-wasm32
+      - run: make wasm
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wasm
+          path: cli/*/web/*.wasm
+          if-no-files-found: error
+
+  web:
+    name: Web and runtime
+    needs: wasm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: wasm
+          path: cli
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: make test-web
+
+  # Lists the folders in cli/, so a new project is tested without editing this file.
+  projects:
+    name: Find projects
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      cli: ${{ steps.list.outputs.cli }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: list
+        run: echo "cli=$(ls cli/*/Makefile | cut -d/ -f2 | jq -Rnc '[inputs]')" >> "$GITHUB_OUTPUT"
+
+  cli:
+    name: ${{ matrix.project }}
+    needs: projects
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: ${{ fromJSON(needs.projects.outputs.cli) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install --quiet numpy pillow
+      - if: matrix.project == 'bootsector'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq nasm qemu-system-x86
+      - run: make -C "cli/$PROJECT" test
+        env:
+          PROJECT: ${{ matrix.project }}
+
+  pages:
+    name: Pages in ${{ matrix.browser }}
+    needs: wasm
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: wasm
+          path: cli
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Installed here, not listed in package.json: the site itself has no dependencies.
+      - run: npm install --no-save --no-audit --no-fund playwright@1.63.0
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: node test/pages.mjs ${{ matrix.browser }}
+
+  publish:
+    name: Publish the site
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [web, cli, pages]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: wasm
+          path: cli
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v5

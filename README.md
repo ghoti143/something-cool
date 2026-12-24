@@ -2,6 +2,8 @@
 
 **Live: https://ghoti143.github.io/something-cool/**
 
+[![Test and publish](https://github.com/ghoti143/something-cool/actions/workflows/site.yml/badge.svg?branch=main)](https://github.com/ghoti143/something-cool/actions/workflows/site.yml)
+
 A monorepo of things built to show off. Some were made for the browser. The rest are command-line programs that also run in it, through WebAssembly.
 
 - **[`web/`](web/)**: real-time graphics in the browser. Plain JavaScript, no libraries, no build step.
@@ -55,11 +57,17 @@ what it does. Its README lists what it needs installed.
 **Tests.** `make test` runs everything. `make test-web` (the same as `npm test`; Node 20+, nothing to
 install) and `make test-cli` run one side, and `make -C cli/<name> test` runs one project.
 
+**On every push**, [GitHub Actions](.github/workflows/site.yml) rebuilds the WebAssembly from source, runs all the
+tests, and opens every page in Chromium, Firefox and WebKit (`node test/pages.mjs`, which needs Playwright). On
+`main`, the site is published only if all of that passes.
+
 ## Layout
 
 ```
 index.html            the gallery, served by GitHub Pages
-Makefile              test, test-web, test-cli
+Makefile              test, test-web, test-cli, wasm
+test/pages.mjs        opens every page in a real browser and checks it works
+.github/workflows/    tests everything and publishes the site
 web/
   <name>/
     index.html        the demo: opens on its own, loads only its own files
