@@ -33,6 +33,7 @@ A monorepo of things built to show off. Some run in the browser, some never touc
 | [![Plotter](cli/plotter/docs/hero.jpg)](cli/plotter/) | **[Plotter](cli/plotter/)**: Generative line art for pen plotters: six seeded drawings as pure pen strokes, optimised for pen travel. |
 | [![Boot sector](cli/bootsector/docs/hero.jpg)](cli/bootsector/) | **[Boot sector](cli/bootsector/)**: Four graphics demos that each fit in a PC's 512-byte boot sector and run with no operating system. |
 | [![Score](cli/score/docs/hero.jpg)](cli/score/) | **[Score](cli/score/)**: A C program that composes a piece of music from a seed and performs it on instruments it synthesises. |
+| [![Modem](cli/modem/docs/hero.jpg)](cli/modem/) | **[Modem](cli/modem/)**: Send any file as sound: tones, a sync chirp and error-correcting codes bring back the exact bytes. |
 <!-- cli-table -->
 
 ## Run
