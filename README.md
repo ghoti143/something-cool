@@ -35,6 +35,7 @@ A monorepo of things built to show off. Some run in the browser, some never touc
 | [![Score](cli/score/docs/hero.jpg)](cli/score/) | **[Score](cli/score/)**: A C program that composes a piece of music from a seed and performs it on instruments it synthesises. |
 | [![Modem](cli/modem/docs/hero.jpg)](cli/modem/) | **[Modem](cli/modem/)**: Send any file as sound: tones, a sync chirp and error-correcting codes bring back the exact bytes. |
 | [![Mote](cli/tinyc/docs/hero.jpg)](cli/tinyc/) | **[Mote](cli/tinyc/)**: A Rust compiler that turns a small language straight into tiny Linux programs. Hello world is 413 bytes. |
+| [![Erosion](cli/erosion/docs/hero.jpg)](cli/erosion/) | **[Erosion](cli/erosion/)**: Grows a mountain island, carves it with simulated rivers and rain, and prints a shaded-relief map. |
 <!-- cli-table -->
 
 ## Run

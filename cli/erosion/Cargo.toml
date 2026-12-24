@@ -1,0 +1,36 @@
+[package]
+name = "erosion"
+version = "1.0.0"
+edition = "2021"
+description = "Grows mountains, wears them down with simulated rain, prints the map."
+
+# No dependencies on purpose: noise, erosion, hydrology, rendering, DEFLATE and
+# PNG are all written here against the standard library only.
+[dependencies]
+
+[lib]
+name = "erosion"
+path = "src/lib.rs"
+
+[[bin]]
+name = "erosion"
+path = "src/main.rs"
+
+[[test]]
+name = "terrain"
+path = "test/terrain.rs"
+
+[[test]]
+name = "png"
+path = "test/png.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
+
+# Tests run real erosion on small grids; unoptimised float loops would be slow.
+[profile.test]
+opt-level = 3
+
+[profile.dev]
+opt-level = 2
