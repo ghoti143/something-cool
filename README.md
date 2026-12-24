@@ -36,6 +36,7 @@ A monorepo of things built to show off. Some run in the browser, some never touc
 | [![Modem](cli/modem/docs/hero.jpg)](cli/modem/) | **[Modem](cli/modem/)**: Send any file as sound: tones, a sync chirp and error-correcting codes bring back the exact bytes. |
 | [![Mote](cli/tinyc/docs/hero.jpg)](cli/tinyc/) | **[Mote](cli/tinyc/)**: A Rust compiler that turns a small language straight into tiny Linux programs. Hello world is 413 bytes. |
 | [![Erosion](cli/erosion/docs/hero.jpg)](cli/erosion/) | **[Erosion](cli/erosion/)**: Grows a mountain island, carves it with simulated rivers and rain, and prints a shaded-relief map. |
+| [![Sculpt](cli/sculpt/docs/hero.jpg)](cli/sculpt/) | **[Sculpt](cli/sculpt/)**: Mathematical sculptures written as 3D-printable STL files, with watertight checks and its own studio renderer. |
 <!-- cli-table -->
 
 ## Run

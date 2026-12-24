@@ -1,0 +1,6 @@
+out/
+__pycache__/
+*.pyc
+# generated models are large; only docs/mobius.stl is kept
+/*.stl
+/render.png
