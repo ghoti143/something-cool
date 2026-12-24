@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ink in water</title>
+<meta name="claude:search" content="A real-time fluid simulation of coloured ink in a tank of water, solved on the GPU, that you stir with your mouse or fingers. Tap to let a drop fall and spread into rings, drag to pull the ink into marbled swirls, or leave it alone and invisible hands do the stirring. It looks like marbled paper: indigo, black and vermilion washes on a pale, grainy ground, with four other palettes.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Coloured ink in water, simulated on the GPU. Tap for drops, drag to marble.">
+<meta name="theme-color" id="theme" content="#f1e9d8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f1e9d8'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2323427c' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23d6402a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { --paper: #f1e9d8; --ink: #1b1c26; --line: color-mix(in srgb, var(--ink) 22%, transparent); --sheet: color-mix(in srgb, var(--paper) 84%, transparent); }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--paper); color: var(--ink); font: 400 15px/1.45 'Instrument Sans', system-ui, sans-serif; transition: background .6s, color .6s; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+header, footer { position: fixed; pointer-events: none; transition: opacity .8s; }
+header, footer > * { background: var(--sheet); border: 1px solid var(--line); border-radius: 4px; backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); transition: background .6s, border-color .6s; }
+header { top: clamp(12px, 2.4vw, 28px); left: clamp(12px, 2.4vw, 28px); max-width: min(31ch, calc(100% - 24px)); padding: 12px 18px 14px; }
+h1 { margin: 0; font: 600 clamp(34px, 4.4vw, 50px)/1 'Fraunces', Georgia, serif; letter-spacing: -.02em; }
+header p { margin: 8px 0 0; }
+footer { left: clamp(12px, 2.4vw, 28px); right: clamp(12px, 2.4vw, 28px); bottom: clamp(12px, 2.4vw, 28px); display: flex; gap: 10px; align-items: end; justify-content: space-between; flex-wrap: wrap-reverse; }
+dl { margin: 0; display: flex; gap: 22px; padding: 9px 16px; }
+dt { font-size: 13px; opacity: .75; }
+dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; pointer-events: auto; max-width: 100%; }
+#palettes { display: contents; }
+button { flex: none; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 3px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+button:hover { border-color: var(--ink); }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.chip { display: flex; gap: 2px; padding: 3px; border-radius: 2px; box-shadow: 0 0 0 1px #00000030; }
+.chip i { width: 5px; height: 16px; border-radius: 1px; }
+.rule { flex: none; width: 1px; margin: 6px 4px; background: var(--line); }
+.asleep header, .asleep footer, .bare header, .bare footer { opacity: 0; }
+.asleep #view { cursor: none; }
+.bare nav { visibility: hidden; }
+#sorry { display: none; position: fixed; inset: 0; margin: auto; width: min(34ch, 90%); height: max-content; }
+.unsupported #sorry { display: block; }
+.unsupported footer, .unsupported header p { display: none; }
+@media (max-width: 560px) { header p { font-size: 14px; } dl { gap: 16px; } .rule { flex-basis: 100%; height: 0; margin: 0; } #palettes button { padding: 0 9px; } #palettes .name { display: none; } }
+@media (max-height: 520px) { header p { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script>if (/[?&]bare\b/.test(location.search)) document.documentElement.classList.add('bare');   // before first paint, so nothing flashes</script>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="Swirls of coloured ink moving in water, like marbled paper"></canvas>
+<header>
+  <h1>Ink</h1>
+  <p>Ink in a tank of water, worked out live by a fluid solver. Tap to let a drop fall, hold to let it spread, drag to stir.</p>
+</header>
+<p id="sorry">This needs WebGL 2 with half-float render targets, which this browser or device doesn't offer. A recent Chrome, Edge, Firefox or Safari should work.</p>
+<footer>
+  <nav aria-label="Controls">
+    <span id="palettes"></span>
+    <span class="rule"></span>
+    <button id="stir" aria-pressed="true" title="Let invisible hands drop and stir ink (S)">Stir for me</button>
+    <button id="pause" aria-pressed="false" title="Space">Pause</button>
+    <button id="clear" title="Empty the tank (C)">Clear</button>
+  </nav>
+  <dl>
+    <div><dt>Ink grid</dt><dd id="dye">–</dd></div>
+    <div><dt>Flow grid</dt><dd id="flow">–</dd></div>
+    <div><dt>Speed</dt><dd id="speed">–</dd></div>
+  </dl>
+</footer>
+<script src="src/inks.js"></script>
+<script src="src/hands.js"></script>
+<script src="src/shaders.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
