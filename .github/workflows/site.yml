@@ -106,19 +106,12 @@ jobs:
       - run: sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1 libglx-mesa0
       - run: xvfb-run --auto-servernum node test/pages.mjs ${{ matrix.browser }}
 
-  publish:
-    name: Publish the site
+  package:
+    name: Package the site
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [web, cli, pages]
+    needs: wasm
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -128,5 +121,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: .
+
+  # A job of its own, so a publish that fails can be run again by itself.
+  publish:
+    name: Publish the site
+    needs: [web, cli, pages, package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
