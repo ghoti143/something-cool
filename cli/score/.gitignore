@@ -1,0 +1,5 @@
+build/
+out/
+*.wav
+*.o
+__pycache__/
