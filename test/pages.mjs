@@ -39,6 +39,10 @@ await new Promise(r => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}/`;
 
 const browser = await playwright[engine].launch({
+  // Firefox only offers WebGL without a graphics card when told to, and only
+  // in a window: run it under xvfb-run on a machine without a screen.
+  headless: engine !== 'firefox',
+  firefoxUserPrefs: { 'webgl.force-enabled': true, 'webgl.disabled': false, 'webgl.disable-fail-if-major-performance-caveat': true },
   args: engine === 'chromium' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : [],
 });
 
@@ -50,7 +54,7 @@ async function check(path) {
   await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   page.on('pageerror', e => problems.push('error: ' + e.message));
   page.on('console', m => {
-    if (m.type() === 'error' && !/fonts\.g/.test(m.text() + m.location().url)) problems.push('console: ' + m.text());
+    if (m.type() === 'error' && !/fonts\.g/.test(m.text() + m.location().url)) problems.push(`console: ${m.text()} ${m.location().url.replace(base, '')}`.trim());
   });
   page.on('response', r => { if (r.status() >= 400) problems.push(`${r.status()}: ${r.url().replace(base, '')}`); });
   const t = Date.now();

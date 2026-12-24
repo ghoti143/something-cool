@@ -103,7 +103,8 @@ jobs:
       # Installed here, not listed in package.json: the site itself has no dependencies.
       - run: npm install --no-save --no-audit --no-fund playwright@1.63.0
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: node test/pages.mjs ${{ matrix.browser }}
+      - run: sudo apt-get install -y -qq xvfb libgl1-mesa-dri libegl1 libglx-mesa0
+      - run: xvfb-run --auto-servernum node test/pages.mjs ${{ matrix.browser }}
 
   publish:
     name: Publish the site

@@ -11,6 +11,12 @@
   let name = '', original = null, disk = null, pc = null, boots = 0, timer = 0;
   const cells = [];
 
+  // v86 starts a worker from a blob URL and revokes the URL on the next line.
+  // WebKit may not have fetched it by then, and the PC would never get going,
+  // so on this page a URL lives a little longer than it was asked to.
+  const revoke = URL.revokeObjectURL.bind(URL);
+  URL.revokeObjectURL = url => { setTimeout(revoke, 10000, url); };
+
   for (const [id, label] of DEMOS) {
     const b = document.createElement('button');
     b.textContent = label;
