@@ -9,6 +9,9 @@ ordering them so the pen wastes as little time in the air as possible.
 
 ![Three plotted sheets lying on a cutting mat](docs/hero.jpg)
 
+**[Watch it draw in your browser](https://ghoti143.github.io/something-cool/cli/plotter/web/index.html)**, with nothing to install. The page runs this Python program under [Pyodide](https://pyodide.org), then draws the strokes in the order the
+pen would make them. SVG, G-code and HPGL files can be downloaded there.
+
 The picture above is not a photograph. It is the program's own preview rasteriser (in
 `src/plotter/preview.py`) simulating ink on paper from the same strokes that go into the SVG files.
 Nothing here has been run on a physical plotter.

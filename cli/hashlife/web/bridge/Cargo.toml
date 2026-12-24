@@ -1,0 +1,19 @@
+[package]
+name = "hashlife-bridge"
+version = "1.0.0"
+edition = "2021"
+description = "The Hashlife engine behind plain C-style functions, so a web page can drive it"
+
+[lib]
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+hashlife = { path = "../.." }
+
+[workspace]
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"

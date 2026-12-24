@@ -9,6 +9,9 @@ the erosion, the hydrology, the renderer, the ray marcher and the PNG encoder
 
 ![A shaded-relief map of a generated archipelago: green coasts, brown dissected mountains with pale summits, blue rivers running to a sea shaded by depth](docs/hero.jpg)
 
+**[Run it in your browser](https://ghoti143.github.io/something-cool/cli/erosion/web/index.html)**, with nothing to install. The page runs this program compiled to WebAssembly. The code is unchanged, and the PNG it writes is
+byte-identical to the one the command line writes. It uses one thread there, so it is slower.
+
 ## Run it
 
 Needs a Rust toolchain (`cargo` and `rustc`; built and tested with 1.97). No

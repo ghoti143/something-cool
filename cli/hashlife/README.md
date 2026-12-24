@@ -8,6 +8,9 @@ character covers more cells than there are atoms in a person.
 
 ![Gosper's breeder at generation 8,192, with timings for generation 10^12](docs/hero.jpg)
 
+**[Explore it in your browser](https://ghoti143.github.io/something-cool/cli/hashlife/web/index.html)**, with nothing to install. The page drives this engine compiled to WebAssembly, through a small bridge in `web/bridge/`, with mouse
+and touch controls. Generation and population counts are as exact as on the command line.
+
 The picture is real output: the pixels were written by `hashlife render`, and the numbers were read
 from `hashlife run` when the image was composed (`docs/make_hero.py` arranges them and adds a glow).
 

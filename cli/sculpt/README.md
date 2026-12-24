@@ -4,10 +4,13 @@ A command-line generator of 3D-printable mathematical sculptures. It writes real
 binary STL files (a gyroid-walled vase, a twisting lattice tower, a Voronoi orb, a
 seashell, a torus knot and a Moebius band), proves each one is a closed,
 consistently oriented surface that a slicer will accept, and photographs them
-with its own software renderer. No browser, no viewer, no 3D library: Python and
+with its own software renderer. No 3D library: Python and
 numpy, with Pillow only to save the pictures.
 
 ![Six white and pastel sculptures on a seamless studio backdrop](docs/hero.jpg)
+
+**[Shape one in your browser](https://ghoti143.github.io/something-cool/cli/sculpt/web/index.html)**, with nothing to install. The page runs this Python program under [Pyodide](https://pyodide.org), with a slider for each parameter, and shows
+the STL file it writes. The software renderer is not used there; the picture is drawn with WebGL.
 
 Every pixel above was drawn by `src/sculpt/render.py`; every shape is one of the
 STL files `make demo` writes.

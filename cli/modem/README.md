@@ -7,6 +7,9 @@ Reed–Solomon error correction written from scratch, and a CRC-32 that has the 
 
 ![Spectrogram of a transmission, received constellations, and bit-error curves](docs/hero.jpg)
 
+**[Try it in your browser](https://ghoti143.github.io/something-cool/cli/modem/web/index.html)**, with nothing to install. The page runs this Python program under [Pyodide](https://pyodide.org) and connects it to your speaker and
+microphone, so two devices with the page open can exchange a message by sound.
+
 > **Verified against a simulator only.** The machine this was built on has no speaker or
 > microphone. Every result below comes from the built-in channel simulator (`modem channel`),
 > which models noise, echo, clock drift, resampling, gain changes and clipping. It has **never

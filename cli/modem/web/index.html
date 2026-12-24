@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sound modem</title>
+<meta name="claude:search" content="Send text or a small file from one device to another as sound. The page turns it into tones, a second device listens with its microphone and recovers the exact bytes. Or try it on one device through a simulated noisy room.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --bg: #071212; --panel: #0d1d1e; --line: #1f3a3b; --accent: #56e0c1; --on-accent: #04110e; --dim: #93acab; }
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+section { display: grid; gap: 12px; align-content: start; }
+h2 { font-size: 18px; font-weight: 500; margin: 0; }
+textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); resize: vertical; }
+.controls > .check { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px; color: var(--fg); }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+#got { background: var(--panel); border-radius: 10px; padding: 14px 16px; min-height: 76px; display: grid; gap: 10px; justify-items: start; }
+#got p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; color: var(--dim); }
+#got.ok p { color: var(--fg); font-size: 18px; }
+#got img { max-width: 100%; max-height: 260px; border-radius: 6px; }
+.views { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; }
+figure { margin: 0; display: grid; gap: 6px; }
+figure canvas { width: 100%; height: 260px; background: #040b0b; border-radius: 10px; display: block; }
+figcaption { font-size: 13px; color: var(--dim); }
+@media (max-width: 800px) { .cols, .views { grid-template-columns: minmax(0, 1fr); } #dots { width: 260px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Modem</h1>
+  <p>Sends data through the air as sound. Play a message here and receive it on another device with this page open, or try it on one device through a simulated room. Nothing is uploaded.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/modem">Source</a></nav>
+</header>
+<main>
+<div class="cols">
+  <section>
+    <h2>Send</h2>
+    <label class="field">Message <textarea id="text" rows="4" maxlength="4000">Hello from the other side of the room.</textarea></label>
+    <div class="controls">
+      <label class="grow">Speed <select id="profile"><option value="robust">Robust: slow, hears through noise</option><option value="normal" selected>Normal</option><option value="fast">Fast: clear signal, no echo</option></select></label>
+      <label class="grow">Tones <select id="band"><option value="audible">Audible</option><option value="quiet">High, hard to hear</option></select></label>
+    </div>
+    <div class="controls">
+      <button class="go" id="play" disabled>Play the sound</button>
+      <button id="file-button" disabled>Send a file instead</button>
+      <button id="save" disabled>Download WAV</button>
+      <input type="file" id="file" hidden>
+    </div>
+  </section>
+  <section>
+    <h2>Receive</h2>
+    <div class="controls">
+      <button class="go" id="mic" disabled>Listen with the microphone</button>
+      <button id="wav-button" disabled>Open a WAV</button>
+      <input type="file" id="wav" accept=".wav,audio/wav" hidden>
+    </div>
+    <div class="controls">
+      <button id="room" disabled>Try it in a simulated room</button>
+      <label class="grow"><span id="snr-label">Noise</span><input type="range" id="snr" min="-12" max="30" value="8"></label>
+      <label class="check"><input type="checkbox" id="echo" checked> Echo</label>
+    </div>
+    <div id="got" aria-live="polite"><p id="got-text">Nothing received yet.</p><img id="got-image" alt="The received picture" hidden><button id="got-save" hidden>Download the file</button></div>
+  </section>
+</div>
+<p class="status" id="status" role="status"></p>
+<div class="views">
+  <figure><canvas id="wave" role="img" aria-label="Spectrogram of the sound: time left to right, pitch upwards"></canvas><figcaption id="wave-label">The sound: time across, pitch up to 24 kHz</figcaption></figure>
+  <figure><canvas id="dots" role="img" aria-label="Constellation of received symbols"></canvas><figcaption>Received symbols. Tight clusters mean a clean signal</figcaption></figure>
+</div>
+<p class="cmd" id="cmd"></p>
+<pre class="out" id="log" tabindex="0" aria-label="Program output"></pre>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

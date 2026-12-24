@@ -8,6 +8,9 @@ assembly language with a comment on nearly every line, for readers who have neve
 
 ![The four demos as captured from the emulator, beside the complete hexdump of one of them](docs/hero.jpg)
 
+**[Boot it in your browser](https://ghoti143.github.io/something-cool/cli/bootsector/web/index.html)**, with nothing to install. The page emulates a PC with [v86](https://github.com/copy/v86), boots these same 512-byte images, and lets you
+edit any byte and reboot.
+
 These have been run in the QEMU emulator only. They have not been tried on real hardware.
 
 ## Run it

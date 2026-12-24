@@ -1,0 +1,50 @@
+/* Shared by the browser versions of the command-line programs. Each page sets
+   its own colours; this file is layout and controls. */
+:root {
+  --bg: #0b0d11; --panel: #13161d; --line: #262b36; --fg: #eceff4; --dim: #9aa3b2; --accent: #ffb74d; --on-accent: #14100a;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.5 'Space Grotesk', system-ui, sans-serif; display: flex; flex-direction: column; }
+a { color: inherit; text-underline-offset: 3px; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; padding: 14px max(3vw, 16px) 12px; }
+.top h1 { margin: 0; font-weight: 500; font-size: 26px; letter-spacing: -.02em; line-height: 1.2; }
+.top p { margin: 0; color: var(--dim); max-width: 78ch; flex: 1 1 340px; font-size: 15px; }
+.top nav { display: flex; gap: 18px; font-size: 15px; }
+.top nav a { padding: 10px 0; color: var(--dim); }
+.top nav a:hover { color: var(--fg); }
+main { flex: 1; padding: 0 max(3vw, 16px) 28px; display: grid; gap: 14px; align-content: start; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+.controls > label, .field { display: grid; gap: 4px; font-size: 14px; color: var(--dim); }
+.grow { flex: 1 1 200px; }
+button, select, input, textarea { font: inherit; color: var(--fg); }
+button, select, input:not([type=range]):not([type=checkbox]) { min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); padding: 0 14px; }
+input:not([type=range]):not([type=checkbox]) { width: 100%; }
+input[type=number] { width: 7.5em !important; }
+input[type=range] { height: 44px; accent-color: var(--accent); width: 100%; margin: 0; }
+button { cursor: pointer; white-space: nowrap; }
+button:hover:not(:disabled) { border-color: var(--dim); }
+button:disabled { opacity: .5; cursor: default; }
+button.go { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 500; }
+button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* The command this page is running, as you would type it. */
+.cmd { font: 14px/1.5 var(--mono); color: var(--dim); overflow-wrap: anywhere; margin: 0; }
+.cmd::before { content: '$ '; color: var(--accent); }
+.out { margin: 0; padding: 14px 16px; border-radius: 10px; background: var(--panel); font: 13px/1.55 var(--mono); overflow: auto; max-height: 320px; min-height: 60px; white-space: pre; tab-size: 4; }
+.status { margin: 0; color: var(--dim); font-size: 15px; min-height: 1.5em; }
+.status.bad { color: #ff8f7f; }
+.busy::after { content: ''; display: inline-block; width: 12px; height: 12px; margin-left: 10px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; vertical-align: -1px; }
+@keyframes spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .busy::after { animation-duration: 4s; } }
+.notice { margin: 0; padding: 12px max(3vw, 16px); background: #5a2a16; color: #fff; }
+.term { position: relative; overflow: auto; background: #0b0d11; border: 8px solid #0b0d11; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
+.term canvas { position: sticky; top: 0; left: 0; display: block; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+.facts div { display: grid; }
+.facts dt { color: var(--dim); font-size: 13px; }
+.facts dd { margin: 0; font: 15px/1.4 var(--mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }

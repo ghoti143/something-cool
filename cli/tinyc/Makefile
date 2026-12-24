@@ -3,6 +3,7 @@
 #   make build   compile the compiler (needs cargo; no crates are downloaded)
 #   make demo    compile and run the example programs, show sizes and timings
 #   make test    unit tests + end-to-end tests (cargo test)
+#   make emu     build the x86-64 emulator that the browser version uses
 #   make bench   compile a generated 240,000-line program and report the speed
 #   make hero    regenerate docs/hero.jpg (needs python3 with Pillow)
 #   make check-objdump   compare the encoder with GNU objdump (needs binutils, python3)
@@ -11,7 +12,7 @@
 MOTE := target/release/mote
 SOURCES := Cargo.toml $(wildcard src/*.rs) src/prelude.mote
 
-.PHONY: build demo test bench hero check-objdump clean
+.PHONY: build demo test bench hero check-objdump emu clean
 
 build: $(MOTE)
 
@@ -21,8 +22,12 @@ $(MOTE): $(SOURCES)
 demo: build
 	@./demo.sh
 
-test:
+test: emu
 	cargo test --release --quiet
+	python3 test/emulator_check.py
+
+emu:
+	cargo build --release --quiet --manifest-path emu/Cargo.toml
 
 bench: build
 	@mkdir -p build
@@ -41,4 +46,5 @@ check-objdump: build
 
 clean:
 	cargo clean --quiet
+	cargo clean --quiet --manifest-path emu/Cargo.toml
 	rm -rf build

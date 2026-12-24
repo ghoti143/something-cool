@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pen plotter art</title>
+<meta name="claude:search" content="Generative art drawn with single pen strokes, for pen plotters. Pick one of six pieces and a seed, watch the pen draw it stroke by stroke in the optimised order, then download SVG, G-code or HPGL for a real machine.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --bg: #e9e5db; --panel: #f7f4ec; --line: #cfc8b8; --fg: #23231f; --dim: #625e52; --accent: #b3402a; --on-accent: #fff; color-scheme: light; }
+#paper { width: min(100%, 112vh); aspect-ratio: 297 / 210; justify-self: center; background: #fdfcf8; box-shadow: 0 14px 40px -18px #3a301899; display: block; }
+#pause { min-width: 84px; }
+.status.bad { color: #a4301c; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Plotter</h1>
+  <p>Line art for pen plotters. A Python program works out every stroke and the shortest route between them; the page then draws it in that order. Download the result to run on a real machine.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/plotter">Source</a></nav>
+</header>
+<main>
+<form class="controls" id="form">
+  <label class="grow">Piece <select id="piece">
+    <option value="orbs">Orbs</option><option value="ridgeline">Ridgeline</option><option value="flowform">Flowform</option>
+    <option value="moire">Moire</option><option value="circuit">Circuit</option><option value="harmonograph">Harmonograph</option></select></label>
+  <label>Seed <input id="seed" type="number" min="0" max="999999999" value="4"></label>
+  <button class="go" id="go" disabled>Draw it</button>
+  <button type="button" id="again" disabled>New drawing</button>
+  <button type="button" id="svg" disabled>SVG</button>
+  <button type="button" id="gcode" disabled>G-code</button>
+  <button type="button" id="hpgl" disabled>HPGL</button>
+</form>
+<canvas id="paper" role="img" aria-label="The drawing in progress"></canvas>
+<div class="controls">
+  <button id="pause" disabled>Pause</button>
+  <label class="grow"><span id="where">Progress</span><input type="range" id="progress" min="0" max="1" step="0.0005" value="0" disabled></label>
+  <button id="travel" aria-pressed="false">Show pen-up moves</button>
+</div>
+<p class="cmd" id="cmd"></p>
+<p class="status" id="status" role="status"></p>
+<pre class="out" id="log" tabindex="0" aria-label="Program output"></pre>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

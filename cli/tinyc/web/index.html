@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mote compiler</title>
+<meta name="claude:search" content="A compiler for a small language, running in the browser. Edit a program, and it is compiled to a real x86-64 Linux executable, which a built-in emulator then runs in a terminal. Comes with a colour Mandelbrot, an animation, mazes and more.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --accent: #ffb347; }
+.panes { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px; height: clamp(420px, 66vh, 900px); }
+textarea { resize: none; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font: 13px/1.55 var(--mono); white-space: pre; overflow: auto; tab-size: 4; }
+.right { display: grid; }
+.right > * { max-height: none; height: 100%; }
+@media (max-width: 800px) { .panes { grid-template-columns: minmax(0, 1fr); height: auto; } textarea { height: 320px; } .right { height: 380px; order: -1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Mote</h1>
+  <p>A compiler that writes Linux executables by itself. Here it runs as WebAssembly: your program becomes a real x86-64 ELF file, and an emulator written for this page runs that file, instruction by instruction.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/tinyc">Source</a></nav>
+</header>
+<main>
+<div class="controls">
+  <label class="grow">Example <select id="example"></select></label>
+  <label class="grow">Arguments <input id="args" autocomplete="off" spellcheck="false"></label>
+  <button class="go" id="run">Compile and run</button>
+  <button id="stop" disabled>Stop</button>
+  <button id="dump" aria-pressed="false">Machine code</button>
+  <button id="save" disabled>Download executable</button>
+</div>
+<div class="panes">
+  <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Mote source code"></textarea>
+  <div class="right">
+    <div id="term" role="img" aria-label="Program output"></div>
+    <pre class="out" id="listing" hidden tabindex="0"></pre>
+  </div>
+</div>
+<p class="cmd" id="cmd"></p>
+<p class="status" id="status" role="status"></p>
+<dl class="facts" id="facts" hidden>
+  <div><dt>Executable</dt><dd id="f-size"></dd></div>
+  <div><dt>Compile time</dt><dd id="f-time"></dd></div>
+  <div><dt>Instructions run</dt><dd id="f-ops"></dd></div>
+  <div><dt>Emulated speed</dt><dd id="f-speed"></dd></div>
+  <div><dt>Exit status</dt><dd id="f-exit"></dd></div>
+</dl>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="../../../runtime/term.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

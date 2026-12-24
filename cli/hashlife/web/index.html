@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hashlife explorer</title>
+<meta name="claude:search" content="Explore Conway's Game of Life at absurd scale. Drag to move, scroll to zoom across many orders of magnitude, and double the speed until each frame jumps trillions of generations, with exact population counts.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --bg: #060914; --panel: #0e1428; --line: #232c4a; --accent: #5cc4f4; --on-accent: #041018; }
+#view { width: 100%; height: clamp(300px, 60vh, 900px); border-radius: 10px; border: 1px solid var(--line); display: block; touch-action: none; cursor: grab; image-rendering: pixelated; }
+#view:active { cursor: grabbing; }
+#f-gen, #f-pop { font-size: 18px; }
+#play { min-width: 84px; }
+textarea { width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font: 14px/1.5 var(--mono); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Hashlife</h1>
+  <p>Conway's Game of Life, skipping through time. Every tick jumps the number of generations you choose, exactly. Drag to move, scroll or pinch to zoom, and keep doubling the speed.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/hashlife">Source</a></nav>
+</header>
+<main>
+<canvas id="view" tabindex="0" role="img" aria-label="Live cells; brighter means denser"></canvas>
+<dl class="facts">
+  <div><dt>Generation</dt><dd id="f-gen">0</dd></div>
+  <div><dt>Live cells</dt><dd id="f-pop">0</dd></div>
+  <div><dt>Extent</dt><dd id="f-size">0</dd></div>
+  <div><dt>One pixel is</dt><dd id="f-zoom">1 cell</dd></div>
+  <div><dt>Last jump</dt><dd id="f-ms"></dd></div>
+  <div><dt>Quadtree</dt><dd id="f-nodes"></dd></div>
+</dl>
+<div class="controls">
+  <label class="grow">Pattern <select id="pattern"></select></label>
+  <label class="grow"><span id="speed-label">Speed</span><input id="speed" type="range" min="0" max="100" value="3"></label>
+  <button class="go" id="play">Pause</button>
+  <button id="step">Step</button>
+  <button id="reset">Start over</button>
+  <button id="fit" aria-pressed="true">Keep in view</button>
+  <button id="out" aria-label="Zoom out">&minus;</button>
+  <button id="in" aria-label="Zoom in">+</button>
+  <button id="own" aria-pressed="false">Your own pattern</button>
+</div>
+<div class="controls" id="own-box" hidden>
+  <label class="grow">Pattern in RLE, the usual format for sharing Life patterns
+    <textarea id="rle" rows="3" spellcheck="false">bob$2bo$3o!</textarea></label>
+  <button class="go" id="load">Load it</button>
+</div>
+<p class="status" id="status" role="status"></p>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

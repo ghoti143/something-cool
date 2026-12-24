@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Score composer</title>
+<meta name="claude:search" content="Type any words and a C program composes a piece of music from them, plays it on instruments it synthesises, and shows the spectrogram with a moving playhead. Three styles: music box, ambient and pulse.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --bg: #0c0a12; --panel: #17131f; --line: #2e2739; --accent: #ffab5e; }
+#spectrum { width: 100%; height: clamp(240px, 46vh, 520px); border-radius: 10px; background: #0a0810; display: block; cursor: pointer; }
+.player { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.player input { flex: 1 1 180px; width: auto; }
+#clock { font: 14px var(--mono); color: var(--dim); min-width: 9ch; }
+#play { min-width: 92px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Score</h1>
+  <p>A C program that composes a piece of music from whatever you type, then performs it on instruments it synthesises. No samples, no recordings: the same words always give the same piece.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/score">Source</a></nav>
+</header>
+<main>
+<form class="controls" id="form">
+  <label class="grow">Compose from <input id="seed" value="7" maxlength="80" autocomplete="off"></label>
+  <label>Style <select id="style"><option value="musicbox">Music box</option><option value="ambient">Ambient</option><option value="pulse">Pulse</option></select></label>
+  <label>Length <select id="duration"><option value="30">Half a minute</option><option value="60" selected>One minute</option><option value="120">Two minutes</option></select></label>
+  <button class="go" id="go">Compose</button>
+  <button type="button" id="again">Surprise me</button>
+</form>
+<canvas id="spectrum" role="img" aria-label="Spectrogram of the piece: time runs left to right, pitch upwards"></canvas>
+<div class="player">
+  <button class="go" id="play" disabled>Play</button>
+  <input type="range" id="seek" min="0" max="1" step="0.001" value="0" aria-label="Position in the piece" disabled>
+  <span id="clock">0:00</span>
+  <button id="save" disabled>Download WAV</button>
+</div>
+<p class="cmd" id="cmd"></p>
+<p class="status" id="status" role="status"></p>
+<pre class="out" id="log" tabindex="0" aria-label="The score as text"></pre>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

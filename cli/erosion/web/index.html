@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Erosion maps</title>
+<meta name="claude:search" content="Grow an island from a seed, let simulated rivers carve it, and get a printed-atlas style relief map. A Rust program running in the browser as WebAssembly, with atlas, night and engraving styles and a 3D oblique view.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --bg: #f3ecdf; --panel: #fbf7ee; --line: #d8cdb8; --fg: #2c2a26; --dim: #6b6456; --accent: #2f6ca8; --on-accent: #fff; color-scheme: light; }
+#frame { margin: 0; aspect-ratio: 16 / 9; background: #e6dcc8; border-radius: 4px; overflow: hidden; box-shadow: 0 10px 34px -16px #5a4a2c99; justify-self: center; width: min(100%, 118vh); }
+#map { width: 100%; height: 100%; display: block; object-fit: contain; transition: opacity .3s; }
+#map.old { opacity: .45; }
+.status.bad { color: #a4301c; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Erosion</h1>
+  <p>Grows an island from a seed, lets simulated rivers wear it down, and prints the map. This is the same Rust program as on the command line, and it writes the same file, byte for byte.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/erosion">Source</a></nav>
+</header>
+<main>
+<form class="controls" id="form">
+  <label>Seed <input id="seed" type="number" min="0" max="999999999" value="12"></label>
+  <label>Style <select id="style"><option value="atlas">Atlas</option><option value="night">Night survey</option><option value="engraving">Engraving</option></select></label>
+  <label>View <select id="view"><option value="map">Map</option><option value="oblique">From the air</option><option value="both">Before and after</option></select></label>
+  <label>Size <select id="size"><option value="800x450">Small, quickest</option><option value="1200x675" selected>Medium</option><option value="1920x1080">Large, slow</option></select></label>
+  <label class="grow">Erosion <input id="erosion" type="range" min="0" max="2" step="0.1" value="1"></label>
+  <button class="go" id="go">Make the map</button>
+  <button type="button" id="again">New island</button>
+  <button type="button" id="save" disabled>Download PNG</button>
+</form>
+<figure id="frame"><img id="map" alt="" hidden></figure>
+<p class="cmd" id="cmd"></p>
+<p class="status" id="status" role="status"></p>
+<pre class="out" id="log" tabindex="0" aria-label="Program output"></pre>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

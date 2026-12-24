@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Printable sculptures</title>
+<meta name="claude:search" content="Design mathematical sculptures for 3D printing in the browser: a gyroid vase, a lattice tower, a Voronoi orb, a seashell, a torus knot and a Moebius band. Adjust the sliders, turn it around, and download a watertight STL.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --bg: #e8e6e3; --panel: #f6f5f3; --line: #cdc9c3; --fg: #26241f; --dim: #625e57; --accent: #3a5a8c; --on-accent: #fff; color-scheme: light; }
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; align-items: start; }
+#view { width: 100%; height: clamp(320px, 66vh, 860px); display: block; border-radius: 10px; touch-action: none; cursor: grab; background: #dedbd6; }
+#view:active { cursor: grabbing; }
+form { display: grid; gap: 12px; }
+#params { display: grid; gap: 4px; max-height: 52vh; overflow: auto; padding-right: 6px; }
+#params label { display: grid; grid-template-columns: minmax(0, 1fr) auto; font-size: 14px; }
+#params output { font: 14px var(--mono); }
+#params input { grid-column: 1 / -1; height: 30px; }
+#params small { color: var(--dim); grid-column: 1 / -1; }
+.status.bad { color: #a4301c; }
+@media (max-width: 800px) { .studio { grid-template-columns: minmax(0, 1fr); } #params { max-height: none; } #params input { height: 44px; } #view { height: 58vh; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Sculpt</h1>
+  <p>Mathematical sculptures you can 3D print. A Python program builds a watertight solid from the numbers below and writes an STL file; the page shows that file. Drag to turn it.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/sculpt">Source</a></nav>
+</header>
+<main>
+<div class="tabs" id="pieces" role="group" aria-label="Sculpture"></div>
+<div class="studio">
+  <canvas id="view" tabindex="0" role="img" aria-label="The sculpture"></canvas>
+  <form id="form">
+    <div class="tabs">
+      <button class="go" id="go" disabled>Build</button>
+      <button type="button" id="again" disabled>Surprise me</button>
+      <button type="button" id="save" disabled>Download STL</button>
+    </div>
+    <label class="field">Detail <select id="detail"><option value="draft">Draft, quickest</option><option value="full">Full, as on the command line</option></select></label>
+    <div id="params"></div>
+  </form>
+</div>
+<p class="status" id="status" role="status"></p>
+<p class="cmd" id="cmd"></p>
+<pre class="out" id="log" tabindex="0" aria-label="Program output"></pre>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

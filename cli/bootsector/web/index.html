@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boot sector demos</title>
+<meta name="claude:search" content="Four graphics demos, each a complete PC program of 512 bytes with no operating system, booting inside an emulated PC in the browser. Every byte is shown, and you can change any of them and reboot to see what happens.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../runtime/page.css">
+<style>
+:root { --accent: #ffae3d; --bg: #08090d; }
+.bench { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.bench > div { display: grid; gap: 12px; }
+#screen { aspect-ratio: 8 / 5; background: #000; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); display: grid; place-items: center; }
+/* v86 sizes these itself; the picture should fill the frame instead. */
+#screen canvas { width: 100% !important; height: 100% !important; image-rendering: pixelated; }
+#screen > div { font: 12px/1.2 var(--mono) !important; white-space: pre; overflow: hidden; max-width: 100%; }
+#hex { font: 13px/1 var(--mono); display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); background: var(--panel); border-radius: 10px; padding: 10px; }
+#hex input { all: unset; box-sizing: border-box; width: 100%; min-height: 0; padding: 6px 0; text-align: center; cursor: text; border-radius: 4px; color: var(--fg); }
+#hex input.zero { color: #4c5363; }
+#hex input.sig { color: var(--accent); }
+#hex input.changed { background: var(--accent); color: #14100a; }
+#hex input:hover { background: #ffffff18; }
+#hex input:focus { outline: 2px solid var(--accent); }
+@media (max-width: 860px) { .bench { grid-template-columns: minmax(0, 1fr); } #hex { font-size: 11px; padding: 6px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Boot sector</h1>
+  <p>Each demo is all 512 bytes of a disk&rsquo;s first sector, with no operating system. The page emulates a PC, puts the disk in the drive and switches it on. Change any byte below and reboot.</p>
+  <nav><a href="../../../index.html">All projects</a><a href="https://github.com/ghoti143/something-cool/tree/main/cli/bootsector">Source</a></nav>
+</header>
+<main>
+<div class="tabs" id="demos" role="group" aria-label="Demo"></div>
+<div class="bench">
+  <div>
+    <div id="screen"><div></div><canvas></canvas></div>
+    <p class="status" id="status" role="status"></p>
+    <div class="tabs">
+      <button class="go" id="reboot">Reboot</button>
+      <button id="undo" disabled>Undo changes</button>
+      <button id="glitch">Change a random byte</button>
+      <button id="save">Download disk image</button>
+    </div>
+  </div>
+  <div>
+    <div id="hex" role="grid" aria-label="The 512 bytes, in hexadecimal"></div>
+    <p class="status" id="about"></p>
+  </div>
+</div>
+</main>
+<script src="../../../runtime/shell.js"></script>
+<script src="../../../runtime/vendor/v86/libv86.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

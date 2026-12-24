@@ -9,6 +9,9 @@ from a 5,686-byte program that compiled in about a third of a millisecond.
 
 ![Left: Mote source code for a Mandelbrot renderer. Right: the colour picture its 5,686-byte executable printed in a terminal. Below: measured size and compile time.](docs/hero.jpg)
 
+**[Try it in your browser](https://ghoti143.github.io/something-cool/cli/tinyc/web/index.html)**, with nothing to install. The page has the compiler as WebAssembly, unchanged. The x86-64 programs it writes are run by the small
+emulator in `emu/`, which `make test` compares with the real processor.
+
 Everything in that picture is real: the source is an excerpt of
 `examples/mandelbrot.mote`, the image is what the compiled program printed
 (rendered from its ANSI colour codes by `docs/ansi2png.py`), the hex bytes are

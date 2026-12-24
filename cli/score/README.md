@@ -7,6 +7,8 @@ number into a few minutes of audio, in a second or two.
 
 ![Spectrogram and waveform of a music-box piece written by the program](docs/hero.jpg)
 
+**[Listen in your browser](https://ghoti143.github.io/something-cool/cli/score/web/index.html)**, with nothing to install. The page runs this program compiled to WebAssembly, unchanged, and plays the WAV file it writes.
+
 The picture is the actual output for `--seed 7 --style musicbox --duration 60`: pitch runs up the
 page, time runs across. Each streak is one note of the music box, the faint specks high above are
 the overtones of its steel teeth, and you can see the tune of section A come back in A2 and A3, and

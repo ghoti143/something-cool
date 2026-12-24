@@ -4,7 +4,9 @@ use mote::{compile, render_error, Options};
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::io::{IsTerminal, Write};
+#[cfg(unix)]
 use std::os::unix::fs::PermissionsExt;
+#[cfg(unix)]
 use std::os::unix::process::ExitStatusExt;
 use std::path::{Path, PathBuf};
 use std::process::{exit, Command};
@@ -233,7 +235,10 @@ fn main() {
     let Some(out_path) = out_path else { return };
     let write = || -> std::io::Result<()> {
         std::fs::write(&out_path, &compiled.elf)?;
-        std::fs::set_permissions(&out_path, std::fs::Permissions::from_mode(0o755))
+        // Built for WebAssembly there is no "executable" bit to set.
+        #[cfg(unix)]
+        std::fs::set_permissions(&out_path, std::fs::Permissions::from_mode(0o755))?;
+        Ok(())
     };
     if let Err(e) = write() {
         fail(&format!("cannot write {}: {}", out_path.display(), e));
@@ -243,14 +248,14 @@ fn main() {
         let status = Command::new(&out_path).args(&rest).status();
         let _ = std::fs::remove_file(&out_path);
         match status {
-            Ok(s) => match (s.code(), s.signal()) {
-                (Some(c), _) => exit(c),
-                (None, Some(sig)) => {
+            Ok(s) => {
+                #[cfg(unix)]
+                if let Some(sig) = s.signal() {
                     eprintln!("mote: the program was killed by signal {}", sig);
                     exit(128 + sig);
                 }
-                _ => exit(1),
-            },
+                exit(s.code().unwrap_or(1))
+            }
             Err(e) => fail(&format!("cannot run {}: {}", out_path.display(), e)),
         }
     }
