@@ -25,6 +25,11 @@ A monorepo of things built to show off. Some run in the browser, some never touc
 | [![Double slit](web/double-slit/docs/hero.jpg)](web/double-slit/) | **[Double slit](web/double-slit/)**: A quantum sandbox: a wave packet diffracts through slits you can redraw and builds an interference pattern. |
 | [![Lenia](web/lenia/docs/hero.jpg)](web/lenia/) | **[Lenia](web/lenia/)**: Smooth artificial creatures gliding across a microscope slide, grown from one arithmetic rule. Paint more in. |
 
+## On the command line
+
+| | |
+| --- | --- |
+| [![Hashlife](cli/hashlife/docs/hero.jpg)](cli/hashlife/) | **[Hashlife](cli/hashlife/)**: Conway's Game of Life that skips through time: a glider gun at generation 10^15 in milliseconds, exact. |
 <!-- cli-table -->
 
 ## Run

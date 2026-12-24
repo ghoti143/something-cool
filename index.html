@@ -10,28 +10,31 @@
 :root { color-scheme: dark; }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: #000; color: #f2f4f8; font: 300 17px/1.5 'Space Grotesk', system-ui, sans-serif; }
-header, main { max-width: 1240px; margin: auto; padding-inline: max(5vw, 16px); }
+header, main, .intro { max-width: 1240px; margin: auto; padding-inline: max(5vw, 16px); }
 header { padding-block: clamp(32px, 7vw, 88px) clamp(20px, 3vw, 36px); }
 h1 { margin: 0; font-weight: 300; font-size: clamp(36px, 6vw, 52px); line-height: 1.05; letter-spacing: -.03em; }
-header p { margin: 10px 0 0; color: #aab0bd; max-width: 52ch; }
-main { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: clamp(14px, 2vw, 24px); padding-bottom: 64px; }
+header p, .intro p { margin: 10px 0 0; color: #aab0bd; max-width: 52ch; }
+.intro { padding-block: 8px clamp(20px, 3vw, 36px); }
+.intro h2 { font-weight: 300; font-size: clamp(28px, 4.5vw, 38px); line-height: 1.1; letter-spacing: -.02em; }
+main, .grid { max-width: 1240px; margin: auto; padding-inline: max(5vw, 16px); }
+main, .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: clamp(14px, 2vw, 24px); padding-bottom: 64px; }
 a { display: block; overflow: hidden; border-radius: 14px; color: inherit; text-decoration: none; background: #12141a; }
 img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .6s; }
 a:hover img { transform: scale(1.025); }
 a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
-div { padding: 14px 18px 18px; }
+a > div { padding: 14px 18px 18px; }
 h2 { margin: 0; font-weight: 500; font-size: 24px; }
-div p { margin: 4px 0 0; color: #c9ced8; max-width: 56ch; font-size: 15px; }
+a p { margin: 4px 0 0; color: #c9ced8; max-width: 56ch; font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { img { transition: none; } }
 </style>
 </head>
 <body>
 <header>
   <h1>Something cool</h1>
-  <p>Real-time graphics that run in your browser. Each one is plain JavaScript, with nothing to install.</p>
+  <p>Things built to show off. The first set runs right here in your browser, each one plain JavaScript with nothing to install.</p>
 </header>
 <main>
-  <!-- One card per folder in web/. See README.md, "Adding a demo". -->
+  <!-- One card per folder in web/. See README.md, "Adding a project". -->
   <a href="web/last-light/index.html">
     <img src="web/last-light/docs/hero.jpg" alt="A black hole with a glowing disk of gas bent into a halo" loading="lazy">
     <div><h2>Last light</h2><p>A black hole you can orbit and fall into, computed from general relativity.</p></div>
@@ -85,5 +88,16 @@ div p { margin: 4px 0 0; color: #c9ced8; max-width: 56ch; font-size: 15px; }
     <div><h2>Lenia</h2><p>Smooth artificial creatures gliding across a microscope slide, grown from one arithmetic rule. Paint more in.</p></div>
   </a>
 </main>
+<section class="intro" aria-labelledby="cli-title">
+  <h2 id="cli-title">Beyond the browser</h2>
+  <p>Programs you run from a command line: they make sound, pictures, objects and executables. Each card opens its code and instructions on GitHub.</p>
+</section>
+<div class="grid" id="cli">
+  <!-- One card per folder in cli/. -->
+  <a href="https://github.com/ghoti143/something-cool/tree/main/cli/hashlife">
+    <img src="cli/hashlife/docs/hero.jpg" alt="A glider-gun breeder in Conway's Game of Life filling a huge cyan wedge, with real timings beside it" loading="lazy">
+    <div><h2>Hashlife</h2><p>Conway's Game of Life that skips through time: a glider gun at generation 10^15 in milliseconds, exact.</p></div>
+  </a>
+</div>
 </body>
 </html>

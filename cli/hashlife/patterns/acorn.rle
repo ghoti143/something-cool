@@ -1,0 +1,4 @@
+#N Acorn
+#C Seven cells that take 5206 generations to settle, leaving 633 cells.
+x = 7, y = 3, rule = B3/S23
+bo$3bo$2o2b3o!

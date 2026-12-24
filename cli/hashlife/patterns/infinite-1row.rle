@@ -1,0 +1,4 @@
+#N One-cell-high infinite growth
+#C A single row, 39 cells wide (28 alive), that grows forever.
+x = 39, y = 1, rule = B3/S23
+8ob5o3b3o6b7ob5o!

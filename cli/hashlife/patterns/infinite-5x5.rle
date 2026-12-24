@@ -1,0 +1,4 @@
+#N 5x5 infinite growth
+#C Fits in a 5x5 square and grows forever.
+x = 5, y = 5, rule = B3/S23
+3obo$o$3b2o$b2obo$obobo!

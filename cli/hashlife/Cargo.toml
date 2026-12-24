@@ -1,0 +1,33 @@
+[package]
+name = "hashlife"
+version = "1.0.0"
+edition = "2021"
+description = "Conway's Game of Life at absurd scale, in the terminal (Gosper's Hashlife, std only)"
+
+# No dependencies on purpose: everything (big integers, hashing, PNG, terminal
+# handling) is written against the Rust standard library.
+[dependencies]
+
+[lib]
+name = "hashlife"
+path = "src/lib.rs"
+
+[[bin]]
+name = "hashlife"
+path = "src/main.rs"
+
+[[test]]
+name = "engine"
+path = "test/engine.rs"
+
+[[test]]
+name = "formats"
+path = "test/formats.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
+
+# Tests exercise the real engine on real patterns, so build them optimised.
+[profile.test]
+opt-level = 3

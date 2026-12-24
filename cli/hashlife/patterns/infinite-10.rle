@@ -1,0 +1,4 @@
+#N 10-cell infinite growth
+#C Ten cells that grow forever: they become a block-laying switch engine.
+x = 8, y = 6, rule = B3/S23
+6bob$4bob2o$4bobob$4bo3b$2bo5b$obo!
