@@ -13,6 +13,7 @@ Real-time graphics demos that run in the browser. Plain JavaScript: no libraries
 | [![Learning to see](demos/learning-to-see/docs/hero.jpg)](demos/learning-to-see/) | **[Learning to see](demos/learning-to-see/)**: Watch a small neural network learn to paint a picture from scratch, with hand-written backpropagation. |
 | [![Clockwork orrery](demos/no-script/docs/hero.jpg)](demos/no-script/) | **[Clockwork orrery](demos/no-script/)**: A brass and walnut orrery in 3D, with orbiting planets and meshing gears, in HTML and CSS only. No JavaScript at all. |
 | [![Ink](demos/ink/docs/hero.jpg)](demos/ink/) | **[Ink](demos/ink/)**: Coloured ink in water, solved live on the GPU. Tap for drops, drag to pull them into marbled swirls. |
+| [![Murmuration](demos/murmuration/docs/hero.jpg)](demos/murmuration/) | **[Murmuration](demos/murmuration/)**: Thousands of simulated starlings fold and pour across a dusk sky. Your pointer is the falcon that splits them. |
 
 ## Run
 

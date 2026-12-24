@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starling murmuration</title>
+<meta name="claude:search" content="A live simulation of a starling murmuration at dusk: thousands of birds, each steering only by its nearest neighbours, drawn as dark flapping silhouettes against a painted evening sky over water and reeds. Your pointer is a falcon; fly it through the flock to split it and send dark waves rippling across. Controls set the flock size and how calm or startled the birds are.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Thousands of simulated starlings folding and pouring across a dusk sky. Your pointer is the falcon.">
+<meta name="theme-color" content="#8493b3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6b073'/%3E%3Cpath d='M3 13l10 3 3-3 3 3 10-3-9 7-4 4-4-4z' fill='%231c1620'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { color-scheme: light; --ink: #1c1620; --soft: #40364a; --paper: #fff6ebd9; --line: #1c16202e; --ember: #b5471a; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: #c9bdc2; color: var(--ink); font: 400 15px/1.4 'Instrument Sans', system-ui, sans-serif; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: none; }
+header, footer { position: fixed; left: 0; right: 0; padding-inline: clamp(14px, 3vw, 40px); pointer-events: none; transition: opacity .6s; }
+header { top: clamp(14px, 2.6vw, 32px); display: flex; gap: 10px 32px; justify-content: space-between; align-items: start; flex-wrap: wrap; }
+h1 { margin: 0; font: 400 clamp(34px, 4.6vw, 56px)/1 'Fraunces', Georgia, serif; letter-spacing: -.02em; }
+header p { margin: 8px 0 0; max-width: 37ch; color: var(--soft); text-wrap: pretty; }
+dl { margin: 6px 0 0; display: flex; gap: 22px; }
+dt { font-size: 13px; color: var(--soft); }
+dd { margin: 0; font: 600 19px/1.25 'Fraunces', Georgia, serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+footer { bottom: clamp(12px, 2.4vw, 26px); display: flex; justify-content: center; }
+.panel { pointer-events: auto; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; justify-content: center; max-width: 100%; padding: 8px 14px; border: 1px solid var(--line); border-radius: 20px; background: var(--paper); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 8px 30px #1c162033; }
+.field { display: flex; align-items: center; gap: 10px; flex: 1 1 250px; }
+.field label { flex: none; font-weight: 600; }
+.field small { flex: none; font-size: 13px; color: var(--soft); }
+.buttons { display: flex; gap: 8px; flex: none; }
+input[type=range] { -webkit-appearance: none; appearance: none; flex: 1 1 90px; width: 90px; height: 44px; margin: 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: #1c162066; }
+input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: #1c162066; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8.5px; border: 0; border-radius: 50%; background: var(--ink); }
+input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--ink); }
+input[type=range]:focus-visible { outline: 2px solid var(--ember); outline-offset: -4px; border-radius: 12px; }
+button { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid #1c162059; border-radius: 22px; background: #fffaf3a6; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+button:hover { border-color: var(--ink); }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff6eb; }
+button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+#show { position: fixed; right: clamp(12px, 2.4vw, 26px); bottom: clamp(12px, 2.4vw, 26px); display: none; background: var(--paper); opacity: .6; }
+#show:hover, #show:focus-visible { opacity: 1; }
+.bare header, .bare footer { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+.bare #show { display: block; }
+.shot #show { display: none; }
+#sorry { display: none; position: fixed; inset: 0; margin: auto; width: min(34ch, 90%); height: max-content; }
+.unsupported #sorry { display: block; }
+.unsupported footer, .unsupported header p, .unsupported dl { display: none; }
+@media (max-width: 560px) {
+  header p { font-size: 14px; }
+  dl { gap: 16px; margin-top: 0; }
+  dd { font-size: 16px; }
+  .panel { gap: 0 12px; padding: 6px 12px 10px; }
+  .field { flex-basis: 100%; }
+  .buttons { flex: 1 1 100%; flex-wrap: wrap; }
+  .buttons button { flex: 1 1 auto; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-height: 520px) { header p { display: none; } }
+@media (hover: none) { #full, .mouse { display: none; } }
+@media (hover: hover) { .touch { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="A flock of thousands of starlings turning together against an evening sky"></canvas>
+<header>
+  <div>
+    <h1>Murmuration</h1>
+    <p>Starlings at dusk. No bird leads: each one only keeps pace with the few beside it. <span class="mouse">Your pointer is a falcon. Fly it through the flock, and click to strike.</span><span class="touch">Your finger is a falcon. Drag it through the flock.</span></p>
+  </div>
+  <dl>
+    <div><dt>Starlings</dt><dd id="count">–</dd></div>
+    <div><dt>Neighbour checks</dt><dd id="checks">–</dd></div>
+    <div><dt>Drawing</dt><dd id="speed">–</dd></div>
+  </dl>
+</header>
+<p id="sorry">This needs WebGL 2, which this browser or device doesn't offer. A recent Chrome, Edge, Firefox or Safari should work.</p>
+<footer>
+  <div class="panel">
+    <div class="field"><label for="size">Flock size</label>
+      <input id="size" type="range" min="0" max="1000" step="1" value="500">
+      <button id="auto" type="button" aria-pressed="true" title="As many birds as this device can fly at full speed">Auto</button>
+    </div>
+    <div class="field"><label for="mood">Mood</label><small>Calm</small>
+      <input id="mood" type="range" min="0" max="100" step="1" value="35">
+      <small>Startled</small>
+    </div>
+    <div class="buttons">
+      <button id="startle" type="button" title="Send a wave of alarm through the flock (S)">Startle</button>
+      <button id="pause" type="button" aria-pressed="false" title="Space">Pause</button>
+      <button id="hide" type="button" title="H">Hide interface</button>
+      <button id="full" type="button" title="F">Full screen</button>
+    </div>
+  </div>
+</footer>
+<button id="show" type="button" title="H">Show interface</button>
+<script src="src/flock.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/shaders.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
