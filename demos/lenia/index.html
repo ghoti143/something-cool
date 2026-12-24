@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lenia, living slides</title>
+<meta name="claude:search" content="An interactive simulation of Lenia, a continuous cellular automaton in which smooth, lifelike creatures glide across a wrap-around world, computed on the GPU. Choose between Orbium gliders, a ring glider and two living soups, paint creatures or raw matter in with the pointer, and change the pace. It looks like a stained specimen under a microscope: blue-green bodies with rose edges on a pale slide, or glowing on a dark field.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lenia: smooth artificial creatures gliding across a microscope slide, simulated on the GPU.">
+<meta name="theme-color" content="#f6f1e2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6f1e2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%231f6f72' stroke-width='5'/%3E%3Ccircle cx='18' cy='14' r='2.5' fill='%23c2456b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<style>
+:root { color-scheme: light; --ink: #14302f; --soft: #4b6462; --paper: 246, 241, 226; --line: #14302f55; --accent: #b3365e; }
+.dark { color-scheme: dark; --ink: #e9f3ee; --soft: #a3bab4; --paper: 6, 14, 18; --line: #e9f3ee50; --accent: #ff9a6b; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: rgb(var(--paper)); color: var(--ink); font: 400 15px/1.45 'IBM Plex Sans', system-ui, sans-serif; transition: color .4s; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#ring { position: fixed; left: 0; top: 0; border: 1.5px solid var(--ink); border-radius: 50%; opacity: 0; pointer-events: none; transition: opacity .2s, width .15s, height .15s; }
+@media (hover: hover) { #view:hover + #ring { opacity: .45; } }
+header, footer { position: fixed; left: 0; right: 0; padding-inline: clamp(14px, 3vw, 40px); pointer-events: none; transition: opacity .5s; }
+header { top: 0; padding-block: clamp(14px, 2.6vw, 30px) 46px; background: linear-gradient(rgba(var(--paper), .8), rgba(var(--paper), 0)); }
+h1 { margin: 0; font: 400 clamp(30px, 4.2vw, 50px)/1.05 'Fraunces', Georgia, serif; letter-spacing: -.02em; }
+header p { margin: 8px 0 0; max-width: 46ch; color: var(--soft); }
+footer { bottom: 0; padding-block: 64px clamp(12px, 2vw, 22px); background: linear-gradient(rgba(var(--paper), 0), rgba(var(--paper), .86) 46%); display: grid; gap: 12px; }
+.row { display: flex; gap: 10px 28px; align-items: end; justify-content: space-between; flex-wrap: wrap; }
+h2 { margin: 0; font: 600 21px/1.2 'Fraunces', Georgia, serif; }
+#about { margin: 2px 0 0; max-width: 52ch; color: var(--soft); min-height: 2.9em; }
+dl { margin: 0; display: flex; gap: 6px 22px; flex-wrap: wrap; }
+dt { font-size: 13px; color: var(--soft); }
+dd { margin: 0; font: 500 14px/1.4 'IBM Plex Mono', ui-monospace, monospace; white-space: nowrap; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; pointer-events: auto; }
+.group { display: flex; gap: 6px; align-items: center; }
+#scenes { display: contents; }
+button { min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 8px; background: rgba(var(--paper), .7); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+button:hover:not(:disabled) { border-color: var(--ink); }
+button[aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: rgb(var(--paper)); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.label { font-size: 13px; color: var(--soft); }
+label.group { gap: 10px; }
+input[type=range] { width: clamp(100px, 10vw, 170px); height: 44px; margin: 0; background: none; accent-color: var(--ink); cursor: pointer; }
+.bare header, .bare footer { opacity: 0; }
+.bare nav { visibility: hidden; }
+.bare #ring { display: none; }
+#sorry { display: none; position: fixed; inset: 0; margin: auto; width: min(36ch, 90%); height: max-content; }
+.unsupported #sorry { display: block; }
+.unsupported footer, .unsupported header p { display: none; }
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  #about { min-height: 0; }
+  header p { font-size: 13.5px; }
+  nav { gap: 8px 10px; }
+  button { padding: 0 12px; }
+  dl { gap: 4px 10px; }
+  dt { font-size: 12px; }
+  dd { font-size: 12px; }
+  .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  label.group { flex: 1 1 80px; }
+  input[type=range] { width: 100%; }
+}
+@media (max-height: 560px) { header p, #about { display: none; } footer { padding-top: 30px; } }
+@media (hover: none) { .keys { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="Smooth, rounded artificial creatures moving across a pale microscope slide"></canvas>
+<div id="ring"></div>
+<header>
+  <h1>Lenia</h1>
+  <p>Not animals, just arithmetic: every point grows or fades depending on how much matter lies on a ring around it. Drag to release more creatures, and watch what happens when they meet.</p>
+</header>
+<p id="sorry">This needs WebGL 2 with float render targets, which this browser or device doesn't offer. A recent Chrome, Edge, Firefox or Safari should work.</p>
+<footer>
+  <div class="row">
+    <div>
+      <h2 id="name"></h2>
+      <p id="about" aria-live="polite"></p>
+    </div>
+    <dl>
+      <div><dt>Generation</dt><dd id="gen">–</dd></div>
+      <div><dt>Slide covered</dt><dd id="mass">–</dd></div>
+      <div><dt>Creatures</dt><dd id="heads">–</dd></div>
+      <div><dt>Pace</dt><dd id="pace">–</dd></div>
+    </dl>
+  </div>
+  <nav aria-label="Controls">
+    <div class="group" role="group" aria-label="Culture"><span id="scenes"></span></div>
+    <div class="group" role="group" aria-label="Brush">
+      <span class="label">Brush</span>
+      <button id="creature" aria-pressed="true" title="Drag to release creatures (B)">Creature</button>
+      <button id="matter" aria-pressed="false" title="Paint raw matter (B)">Matter</button>
+      <button id="erase" aria-pressed="false" title="Wipe the slide clean (B)">Erase</button>
+    </div>
+    <label class="group"><span class="label">Pace</span><input id="speed" type="range" min="0" max="100" value="66" title="← →"></label>
+    <div class="group">
+      <button id="pause" aria-pressed="false" title="Space">Pause</button>
+      <button id="reset" title="R">New slide</button>
+      <button id="light" aria-pressed="false" title="L">Dark field</button>
+    </div>
+  </nav>
+</footer>
+<script src="src/lenia.js"></script>
+<script src="src/species.js"></script>
+<script src="src/shaders.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
